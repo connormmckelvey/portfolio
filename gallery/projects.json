@@ -47,17 +47,13 @@
   },
   {
     "id": "emg-r2-board",
-    "title": "Muscle Activation Sensing Wearable",
-    "kicker": "hero lab",
-    "description": "Custom-engineered wearable EMG sensor board capturing muscle activation potentials to trigger responsive robotic and rehabilitation feedback.",
+    "title": "",
+    "kicker": "",
+    "description": "",
     "mediaType": "image",
     "mediaSrc": "images/gallery/img_2519/img_2519-media-1791594420891.jpg",
     "posterSrc": "",
-    "tags": [
-      "Embedded",
-      "PCB Design",
-      "Analog"
-    ]
+    "tags": []
   },
   {
     "id": "joshua-tree",
@@ -104,7 +100,7 @@
     "id": "fpga",
     "title": "FPGA Development",
     "kicker": "ut austin",
-    "description": "Digital logic implementation and timing verification on FPGA, building high-speed communication interfaces and embedded acceleration pipelines.",
+    "description": "A multitude of projects, including a stopwatch timer implemented on a FPGA board during my Digital Logic Design class taught by Professor Touba.",
     "mediaType": "image",
     "mediaSrc": "images/gallery/img_2620/img_2620-media-1791594448625.jpg",
     "posterSrc": "",
