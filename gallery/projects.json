@@ -8,7 +8,8 @@
     "mediaType": "image",
     "mediaSrc": "gallery/img_2575/img_2575-media-1793313698213.jpg",
     "posterSrc": "",
-    "tags": ["Robotics", "ROS2", "HERO Lab"]
+    "tags": ["Robotics", "ROS2", "HERO Lab"],
+    "category": "technical"
   },
   {
     "id": "2dof-hapkit",
@@ -19,7 +20,8 @@
     "mediaType": "image",
     "mediaSrc": "images/gallery/img_2149/img_2149-media-1791594495612.jpg",
     "posterSrc": "",
-    "tags": ["Haptics", "Firmware", "C++"]
+    "tags": ["Haptics", "Firmware", "C++"],
+    "category": "technical"
   },
   {
     "id": "tactus-better",
@@ -30,7 +32,8 @@
     "mediaType": "image",
     "mediaSrc": "images/gallery/img_2468/img_2468-media-1791594434766.jpg",
     "posterSrc": "",
-    "tags": ["Wearables", "PCB Design", "Haptics"]
+    "tags": ["Wearables", "PCB Design", "Haptics"],
+    "category": "technical"
   },
   {
     "id": "emg-r2-board",
@@ -41,7 +44,8 @@
     "mediaType": "image",
     "mediaSrc": "images/gallery/img_2519/img_2519-media-1791594420891.jpg",
     "posterSrc": "",
-    "tags": ["Embedded", "PCB Design", "Analog"]
+    "tags": ["Embedded", "PCB Design", "Analog"],
+    "category": "technical"
   },
   {
     "id": "joshua-tree",
@@ -52,7 +56,8 @@
     "mediaType": "image",
     "mediaSrc": "gallery/img_0886/img_0886-media-1793313713620.jpg",
     "posterSrc": "",
-    "tags": ["Climbing", "Outdoors", "Travel"]
+    "tags": ["Climbing", "Outdoors", "Travel"],
+    "category": "social"
   },
   {
     "id": "roboticshonors-bday",
@@ -63,7 +68,8 @@
     "mediaType": "image",
     "mediaSrc": "gallery/img_1485/img_1485-media-1793313720194.jpg",
     "posterSrc": "",
-    "tags": ["Texas Robotics", "Community"]
+    "tags": ["Texas Robotics", "Community"],
+    "category": "social"
   },
   {
     "id": "france",
@@ -74,7 +80,8 @@
     "mediaType": "image",
     "mediaSrc": "gallery/de4e4103-999d-4740-aad4-ef739120a8ec/de4e4103-999d-4740-aad4-ef739120a8ec-media-1793313747179.jpg",
     "posterSrc": "",
-    "tags": ["Travel", "Europe", "Outdoors"]
+    "tags": ["Travel", "Europe", "Outdoors"],
+    "category": "social"
   },
   {
     "id": "fpga",
@@ -85,7 +92,8 @@
     "mediaType": "image",
     "mediaSrc": "images/gallery/img_2620/img_2620-media-1791594448625.jpg",
     "posterSrc": "",
-    "tags": ["FPGA", "Verilog", "Digital Logic"]
+    "tags": ["FPGA", "Verilog", "Digital Logic"],
+    "category": "technical"
   },
   {
     "id": "robotics-llc",
@@ -96,7 +104,8 @@
     "mediaType": "image",
     "mediaSrc": "images/gallery/img_0705/img_0705-media-1791594590980.jpg",
     "posterSrc": "",
-    "tags": ["Texas Robotics", "Formal"]
+    "tags": ["Texas Robotics", "Formal"],
+    "category": "social"
   },
   {
     "id": "robo-rumble",
@@ -107,7 +116,8 @@
     "mediaType": "image",
     "mediaSrc": "gallery/img_6853/img_6853-media-1793313716476.jpg",
     "posterSrc": "",
-    "tags": ["Combat Robotics", "CAD", "Machining"]
+    "tags": ["Combat Robotics", "CAD", "Machining"],
+    "category": "technical"
   },
   {
     "id": "world-cup",
@@ -118,7 +128,8 @@
     "mediaType": "image",
     "mediaSrc": "images/gallery/img_2191/img_2191-media-1791594477503.jpg",
     "posterSrc": "",
-    "tags": ["Sports", "Travel"]
+    "tags": ["Sports", "Travel"],
+    "category": "social"
   },
   {
     "id": "isle-royale",
@@ -129,7 +140,8 @@
     "mediaType": "image",
     "mediaSrc": "gallery/img_6755/img_6755-media-1793313736354.jpg",
     "posterSrc": "",
-    "tags": ["Backpacking", "Wilderness", "Outdoors"]
+    "tags": ["Backpacking", "Wilderness", "Outdoors"],
+    "category": "social"
   },
   {
     "id": "onedof-hapkit",
@@ -140,7 +152,8 @@
     "mediaType": "image",
     "mediaSrc": "gallery/img_2208/img_2208-media-1793313702620.jpg",
     "posterSrc": "",
-    "tags": ["Haptics", "HERO Lab", "Mechatronics"]
+    "tags": ["Haptics", "HERO Lab", "Mechatronics"],
+    "category": "technical"
   },
   {
     "id": "monkey-bridge",
@@ -151,7 +164,8 @@
     "mediaType": "image",
     "mediaSrc": "gallery/img_0875/img_0875-media-1793313738605.jpg",
     "posterSrc": "",
-    "tags": ["Pioneering", "Woodwork", "Structures"]
+    "tags": ["Pioneering", "Woodwork", "Structures"],
+    "category": "social"
   },
   {
     "id": "buck-converter",
@@ -162,6 +176,7 @@
     "mediaType": "image",
     "mediaSrc": "gallery/img_1417/img_1417-media-1793313726775.jpg",
     "posterSrc": "",
-    "tags": ["PCB Design", "Power Electronics"]
+    "tags": ["PCB Design", "Power Electronics"],
+    "category": "technical"
   }
 ]

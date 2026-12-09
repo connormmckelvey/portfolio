@@ -206,6 +206,16 @@
     return String(val || '').split(',').map((t) => t.trim()).filter(Boolean);
   };
 
+  const normalizeCategory = (val) => {
+    const normalized = String(val || '').trim().toLowerCase();
+    if (normalized === 'social' || normalized === 'blog' || normalized === 'social/blog') {
+      return 'social';
+    }
+    return 'technical';
+  };
+
+  const categoryShortLabel = (val) => (normalizeCategory(val) === 'social' ? 'blog' : 'projects');
+
   const previewAssetPath = (path) => {
     const value = String(path || '').trim();
     if (!value) return '';
@@ -549,6 +559,7 @@
     selectedId: gallerySeed[0]?.id || '',
     search: '',
     mediaFilter: 'all',
+    categoryFilter: 'all',
     previewHover: true,
     previewFlipped: false,
     mobileView: 'library'
@@ -564,7 +575,8 @@
       return true;
     }).map((p) => ({
       ...p,
-      date: p && p.date ? String(p.date).trim() : ''
+      date: p && p.date ? String(p.date).trim() : '',
+      category: normalizeCategory(p?.category)
     }));
   };
 
@@ -580,6 +592,7 @@
         selectedId: parsed.selectedId || gallerySeed[0]?.id || '',
         search: parsed.search || '',
         mediaFilter: parsed.mediaFilter || 'all',
+        categoryFilter: parsed.categoryFilter || 'all',
         previewHover: parsed.previewHover !== false,
         previewFlipped: Boolean(parsed.previewFlipped),
         mobileView: parsed.mobileView || 'library'
@@ -800,6 +813,7 @@
     date: new Date().getFullYear().toString(),
     description: '',
     link: '',
+    category: state.categoryFilter === 'social' ? 'social' : 'technical',
     mediaType: 'image',
     mediaSrc: 'gallery/new-project/image.jpg',
     posterSrc: '',
@@ -870,6 +884,7 @@
         date: new Date().getFullYear().toString(),
         description: '',
         link: '',
+        category: state.categoryFilter === 'social' ? 'social' : 'technical',
         mediaType: isVideo ? 'video' : 'image',
         mediaSrc: mediaSrcPath,
         posterSrc: '',
@@ -1012,6 +1027,9 @@
     if (mobileCount) mobileCount.textContent = `${state.projects.length}`;
     document.querySelectorAll('[data-filter-kind]').forEach((button) => {
       button.classList.toggle('is-active', button.dataset.filterKind === state.mediaFilter);
+    });
+    document.querySelectorAll('[data-filter-category]').forEach((button) => {
+      button.classList.toggle('is-active', button.dataset.filterCategory === (state.categoryFilter || 'all'));
     });
   };
 
@@ -1183,13 +1201,23 @@
         }
       }
 
-      // Top bar (Position badge + Drag grip)
+      // Top bar (Position badge + Category badge + Drag grip)
       const topBar = document.createElement('div');
       topBar.className = 'admin-reorder-top';
+
+      const topLeft = document.createElement('div');
+      topLeft.className = 'admin-reorder-top-left';
 
       const posBadge = document.createElement('span');
       posBadge.className = 'admin-reorder-pos';
       posBadge.textContent = `#${globalIdx + 1}`;
+
+      const catVal = normalizeCategory(project.category);
+      const catBadge = document.createElement('span');
+      catBadge.className = `admin-reorder-cat category-${catVal}`;
+      catBadge.textContent = catVal === 'social' ? 'blog' : 'projects';
+
+      topLeft.append(posBadge, catBadge);
 
       const grip = document.createElement('span');
       grip.className = 'admin-reorder-grip';
@@ -1197,7 +1225,7 @@
       grip.textContent = '⋮⋮';
       grip.title = 'Drag to reorder in gallery';
 
-      topBar.append(posBadge, grip);
+      topBar.append(topLeft, grip);
 
       // Bottom bar (Title + Arrow Action Buttons)
       const bottomBar = document.createElement('div');
@@ -1318,12 +1346,14 @@
     if (!listRoot) return;
     const query = String(state.search || '').trim().toLowerCase();
     const filter = state.mediaFilter;
+    const catFilter = state.categoryFilter || 'all';
     const totalProjects = state.projects.length;
 
     const items = state.projects.filter((item) => {
       const matchesFilter = filter === 'all' || item.mediaType === filter;
+      const matchesCategory = catFilter === 'all' || normalizeCategory(item.category) === catFilter;
       const matchesQuery = !query || JSON.stringify(item).toLowerCase().includes(query);
-      return matchesFilter && matchesQuery;
+      return matchesFilter && matchesCategory && matchesQuery;
     });
 
     if (!items.length) {
@@ -1388,11 +1418,16 @@
       title.className = 'admin-item-title';
       title.textContent = item.title || item.id;
 
+      const catVal = normalizeCategory(item.category);
+      const catBadge = document.createElement('span');
+      catBadge.className = `admin-item-badge category-${catVal}`;
+      catBadge.textContent = categoryShortLabel(catVal);
+
       const badge = document.createElement('span');
       badge.className = `admin-item-badge ${item.mediaType || 'image'}`;
       badge.textContent = item.mediaType || 'image';
 
-      top.append(pos, title, badge);
+      top.append(pos, title, catBadge, badge);
 
       const kickerDate = [item.kicker, item.date].filter(Boolean).join(' · ');
       const kicker = document.createElement('div');
@@ -1548,6 +1583,10 @@
       { value: 'image', label: 'Image (JPG, PNG, WebP, GIF)' },
       { value: 'video', label: 'Video (MP4, WebM, QuickTime)' }
     ], project.mediaType || 'image');
+    const categorySelect = makeSelect([
+      { value: 'technical', label: 'Projects' },
+      { value: 'social', label: 'Blog' }
+    ], normalizeCategory(project.category));
     const mediaSrcInput = makeInput(project.mediaSrc);
     const posterSrcInput = makeInput(project.posterSrc || '');
     const tagsInput = makeInput(Array.isArray(project.tags) ? project.tags.join(', ') : project.tags || '');
@@ -1560,6 +1599,7 @@
       field('date / year (optional)', dateInput),
       field('project link / destination URL (optional, opens in new tab)', linkInput),
       field('media type', mediaTypeSelect),
+      field('gallery category', categorySelect),
       field('media source file (image or video)', mediaSrcInput),
       field('poster image source (video fallback - optional)', posterSrcInput),
       field('tags (optional, comma-separated)', tagsInput),
@@ -1569,10 +1609,10 @@
     fields[0].classList.add('full');
     fields[1].classList.add('full');
     fields[4].classList.add('full');
-    fields[6].classList.add('full');
     fields[7].classList.add('full');
     fields[8].classList.add('full');
     fields[9].classList.add('full');
+    fields[10].classList.add('full');
 
     const note = document.createElement('div');
     note.className = 'admin-note';
@@ -1699,6 +1739,7 @@
         item.title = titleInput.value.trim();
         item.kicker = kickerInput.value.trim();
         item.date = dateInput.value.trim();
+        item.category = normalizeCategory(categorySelect.value);
         item.mediaType = mediaTypeSelect.value;
         item.mediaSrc = normalizeAssetPath(mediaSrcInput.value.trim());
         item.posterSrc = normalizeAssetPath(posterSrcInput.value.trim());
@@ -1715,7 +1756,7 @@
       renderPreview();
     };
 
-    [idInput, titleInput, kickerInput, dateInput, linkInput, mediaTypeSelect, mediaSrcInput, posterSrcInput, tagsInput, descTextarea]
+    [idInput, titleInput, kickerInput, dateInput, linkInput, mediaTypeSelect, categorySelect, mediaSrcInput, posterSrcInput, tagsInput, descTextarea]
       .forEach((input) => {
         input.addEventListener('input', commit);
         input.addEventListener('change', commit);
@@ -1796,15 +1837,29 @@
       front.append(img);
     }
 
-    if (kickerDate || title) {
+    if (kicker || date || title) {
       const overlay = document.createElement('div');
       overlay.className = 'project-overlay';
 
-      if (kickerDate) {
-        const kEl = document.createElement('p');
-        kEl.className = 'project-kicker';
-        kEl.textContent = kickerDate;
-        overlay.append(kEl);
+      if (kicker || date) {
+        const metaRow = document.createElement('div');
+        metaRow.className = 'project-overlay-meta';
+
+        if (kicker) {
+          const kEl = document.createElement('p');
+          kEl.className = 'project-kicker';
+          kEl.textContent = kicker;
+          metaRow.append(kEl);
+        }
+
+        if (date) {
+          const dEl = document.createElement('span');
+          dEl.className = 'project-date';
+          dEl.textContent = date;
+          metaRow.append(dEl);
+        }
+
+        overlay.append(metaRow);
       }
 
       if (title) {
@@ -1941,6 +1996,7 @@
       const desc = (p.description || '').trim();
       const link = (p.link || '').trim();
       const tags = Array.isArray(p.tags) ? p.tags.filter(Boolean) : normalizeTags(p.tags);
+      const category = normalizeCategory(p.category);
 
       const mediaHtml = isVideo
         ? `        <video class="project-img" autoplay loop muted playsinline preload="metadata"${p.posterSrc ? ` poster="${p.posterSrc}"` : ''}>
@@ -1949,11 +2005,13 @@
         </video>`
         : `        <img src="${p.mediaSrc}" alt="${title || 'Project image'}" class="project-img" ${idx < 3 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.closest('.project-card')?.remove()" />`;
 
-      const frontOverlayHtml = `
-        <div class="project-overlay">
-          ${kickerDate ? `<p class="project-kicker">${kickerDate}</p>` : ''}
-          ${title ? `<h2 class="project-title">${title}</h2>` : ''}
-        </div>`;
+      const overlayMetaHtml = (kicker || date)
+        ? `<div class="project-overlay-meta">${kicker ? `<p class="project-kicker">${kicker}</p>` : ''}${date ? `<span class="project-date">${date}</span>` : ''}</div>\n          `
+        : '';
+
+      const frontOverlayHtml = (kicker || date || title)
+        ? `\n        <div class="project-overlay">\n          ${overlayMetaHtml}${title ? `<h2 class="project-title">${title}</h2>` : ''}\n        </div>`
+        : '';
 
       const linkHtml = link
         ? `\n          <a href="${link}" target="_blank" rel="noopener noreferrer" class="project-back-link" onclick="event.stopPropagation()">→ view project ↗</a>`
@@ -1963,7 +2021,7 @@
         ? `\n          <p class="project-back-tags">${tags.join(', ')}</p>`
         : '';
 
-      return `      <article class="project-card" tabindex="0" role="button" aria-expanded="false" aria-label="Click to flip ${title || 'project'}">
+      return `      <article class="project-card" data-category="${category}" tabindex="0" role="button" aria-expanded="false" aria-label="Click to flip ${title || 'project'}">
         <div class="project-card-inner">
           <div class="project-card-front">
 ${mediaHtml}${frontOverlayHtml}
@@ -2127,6 +2185,15 @@ ${mediaHtml}${frontOverlayHtml}
   document.querySelectorAll('[data-filter-kind]').forEach((button) => {
     button.addEventListener('click', () => {
       state.mediaFilter = button.dataset.filterKind || 'all';
+      persistState();
+      renderKindStatus();
+      renderList();
+    });
+  });
+
+  document.querySelectorAll('[data-filter-category]').forEach((button) => {
+    button.addEventListener('click', () => {
+      state.categoryFilter = button.dataset.filterCategory || 'all';
       persistState();
       renderKindStatus();
       renderList();

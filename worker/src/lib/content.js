@@ -53,6 +53,14 @@ const normalizeBlogPosts = (posts) => {
 
 const serializeBlogPosts = (posts) => `window.BLOG_POSTS = ${JSON.stringify(posts, null, 2)};\n`;
 
+const normalizeCategory = (value) => {
+  const normalized = String(value || '').trim().toLowerCase();
+  if (normalized === 'social' || normalized === 'blog' || normalized === 'social/blog') {
+    return 'social';
+  }
+  return 'technical';
+};
+
 const normalizeProjects = (projects) => {
   if (!Array.isArray(projects)) throw new Error('Gallery projects must be an array');
 
@@ -75,6 +83,7 @@ const normalizeProjects = (projects) => {
       date: String(project.date || '').trim(),
       description: String(project.description || '').trim(),
       link: String(project.link || project.url || '').trim(),
+      category: normalizeCategory(project.category),
       mediaType: String(project.mediaType || 'image').toLowerCase() === 'video' ? 'video' : 'image',
       mediaSrc,
       posterSrc: String(project.posterSrc || '').trim(),

@@ -561,24 +561,6 @@
   user-select: none;
 }
 
-/* Floating outer rectangle border */
-.admin-preview-card.project-card::before {
-  content: '';
-  position: absolute;
-  inset: -8px;
-  border: 1.5px solid rgba(26, 46, 35, 0.32);
-  pointer-events: none;
-  transition: border-color 0.25s ease, inset 0.25s ease;
-  z-index: 0;
-}
-
-.admin-preview-card.project-card:hover::before,
-.admin-preview-card.project-card.is-hovered::before,
-.admin-preview-card.project-card:focus-visible::before {
-  border-color: #1A2E23;
-  inset: -10px;
-}
-
 .admin-preview-card .project-card-inner {
   position: relative;
   width: 100%;
@@ -650,9 +632,7 @@
   right: 0;
   width: 100%;
   box-sizing: border-box;
-  background: rgba(13, 20, 14, 0.85);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: #1A2E23;
   border-top: 1.5px solid rgba(220, 215, 206, 0.35);
   border-radius: 0;
   padding: 14px 18px;
@@ -677,6 +657,14 @@
   transform: translateY(100%) !important;
 }
 
+.admin-preview-card .project-overlay-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
 .admin-preview-card .project-kicker {
   font-family: 'Courier Prime', monospace;
   font-size: 11px;
@@ -686,6 +674,19 @@
   text-transform: uppercase;
   margin: 0;
   line-height: 1.2;
+}
+
+.admin-preview-card .project-date {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #A3B899;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  margin-left: auto;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .admin-preview-card .project-title {
@@ -825,6 +826,20 @@
 .admin-item-badge.video {
   background: #e3ecf5;
   color: #1e4d7a;
+}
+
+.admin-category-tabs {
+  margin-bottom: 12px;
+}
+
+.admin-item-badge.category-technical {
+  background: #e8efe4;
+  color: var(--green-deep);
+}
+
+.admin-item-badge.category-social {
+  background: #f3eadc;
+  color: #6e4e22;
 }
 
 
@@ -1822,6 +1837,30 @@
   padding: 3px 7px;
   border-radius: 4px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.admin-reorder-top-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-reorder-cat {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: rgba(234, 230, 223, 0.92);
+  color: #1A2E23;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.admin-reorder-cat.category-social {
+  background: #f3eadc;
+  color: #6e4e22;
 }
 
 .admin-reorder-grip {
