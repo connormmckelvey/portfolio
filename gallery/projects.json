@@ -1,182 +1,212 @@
 [
   {
     "id": "hookem-with-cleaning-arm",
-    "title": "Surgical Cleaning Robot",
+    "title": "Autonomous Operating Room Cleaning",
     "kicker": "hero lab",
-    "date": "2025",
     "description": "Autonomous operating room cleaning robotic arm developed at HERO Lab, Texas Robotics, designed for sterile environments and medical tool sanitation.",
     "mediaType": "image",
     "mediaSrc": "gallery/img_2575/img_2575-media-1793313698213.jpg",
     "posterSrc": "",
-    "tags": ["Robotics", "ROS2", "HERO Lab"],
-    "category": "technical"
+    "tags": [
+      "Screw axis motion planning",
+      "imitation learning",
+      "ROS 2",
+      "computer vision"
+    ]
   },
   {
     "id": "2dof-hapkit",
-    "title": "Haptic Education Device",
+    "title": "Longhorn Hapkit",
     "kicker": "hero lab",
-    "date": "2025",
-    "description": "2-DOF educational haptic device demonstrating force feedback and virtual physics. Features custom serial communication protocol and 100Hz real-time control loop.",
+    "description": "Open source 2-DOF educational haptic device demonstrating force feedback and virtual physics. Features Haplink, a custom, low latency communication protocol published on the Arduino Library.",
     "mediaType": "image",
     "mediaSrc": "images/gallery/img_2149/img_2149-media-1791594495612.jpg",
     "posterSrc": "",
-    "tags": ["Haptics", "Firmware", "C++"],
-    "category": "technical"
+    "tags": [
+      "Haptics",
+      "Communication Protocol",
+      "Engineering Education",
+      "Firmware",
+      "C++"
+    ]
   },
   {
     "id": "tactus-better",
-    "title": "Vibrotactile Feedback Wearable",
+    "title": "Electromyography Guidance Band",
     "kicker": "hero lab",
-    "date": "2025",
-    "description": "Low-cost wearable band system providing directional haptic feedback for large motor skill learning. Built with custom PCB and sub-millisecond wireless communication.",
+    "description": "a wrist-worn guidance band for bidirectional human--robot interaction. Featuring a compact four-layer printed circuit board and 3D-printed enclosure that combine a four-channel, 16-bit EMG amplifier and analog-to-digital converter (ADC), a 9-DOF IMU, and six independently driven vibrotactile actuators, with electrode leads that can be placed on muscles throughout the arm.",
     "mediaType": "image",
     "mediaSrc": "images/gallery/img_2468/img_2468-media-1791594434766.jpg",
     "posterSrc": "",
-    "tags": ["Wearables", "PCB Design", "Haptics"],
-    "category": "technical"
+    "tags": [
+      "Electromyography",
+      "Wearables",
+      "PCB Design",
+      "Haptics"
+    ]
   },
   {
     "id": "emg-r2-board",
     "title": "Muscle Activation Sensing Wearable",
     "kicker": "hero lab",
-    "date": "2025",
     "description": "Custom-engineered wearable EMG sensor board capturing muscle activation potentials to trigger responsive robotic and rehabilitation feedback.",
     "mediaType": "image",
     "mediaSrc": "images/gallery/img_2519/img_2519-media-1791594420891.jpg",
     "posterSrc": "",
-    "tags": ["Embedded", "PCB Design", "Analog"],
-    "category": "technical"
+    "tags": [
+      "Embedded",
+      "PCB Design",
+      "Analog"
+    ]
   },
   {
     "id": "joshua-tree",
     "title": "Joshua Tree National Park",
     "kicker": "adventures",
-    "date": "2024",
     "description": "Weekend bouldering, granite crack climbing, and desert backpacking trip across Joshua Tree National Park.",
     "mediaType": "image",
     "mediaSrc": "gallery/img_0886/img_0886-media-1793313713620.jpg",
     "posterSrc": "",
-    "tags": ["Climbing", "Outdoors", "Travel"],
-    "category": "social"
+    "tags": [
+      "Climbing",
+      "Outdoors",
+      "Travel"
+    ]
   },
   {
     "id": "roboticshonors-bday",
     "title": "Robotics Honors Friends",
     "kicker": "texas robotics",
-    "date": "2025",
     "description": "Celebrating birthdays and milestone project achievements with fellow Texas Robotics Honors cohort members.",
     "mediaType": "image",
     "mediaSrc": "gallery/img_1485/img_1485-media-1793313720194.jpg",
     "posterSrc": "",
-    "tags": ["Texas Robotics", "Community"],
-    "category": "social"
+    "tags": [
+      "Texas Robotics",
+      "Community"
+    ]
   },
   {
     "id": "france",
     "title": "France Trip",
     "kicker": "travel",
-    "date": "2024",
     "description": "Exploring historical French architecture, European culture, and outdoor sport climbing across France.",
     "mediaType": "image",
     "mediaSrc": "gallery/de4e4103-999d-4740-aad4-ef739120a8ec/de4e4103-999d-4740-aad4-ef739120a8ec-media-1793313747179.jpg",
     "posterSrc": "",
-    "tags": ["Travel", "Europe", "Outdoors"],
-    "category": "social"
+    "tags": [
+      "Travel",
+      "Europe",
+      "Outdoors"
+    ]
   },
   {
     "id": "fpga",
     "title": "FPGA Development",
     "kicker": "ut austin",
-    "date": "2025",
     "description": "Digital logic implementation and timing verification on FPGA, building high-speed communication interfaces and embedded acceleration pipelines.",
     "mediaType": "image",
     "mediaSrc": "images/gallery/img_2620/img_2620-media-1791594448625.jpg",
     "posterSrc": "",
-    "tags": ["FPGA", "Verilog", "Digital Logic"],
-    "category": "technical"
+    "tags": [
+      "FPGA",
+      "Verilog",
+      "Digital Logic"
+    ]
   },
   {
     "id": "robotics-llc",
     "title": "Robotics Honors Formal",
     "kicker": "texas robotics",
-    "date": "2025",
     "description": "Texas Robotics Honors Living Learning Community annual formal evening with faculty, mentors, and peers.",
     "mediaType": "image",
     "mediaSrc": "images/gallery/img_0705/img_0705-media-1791594590980.jpg",
     "posterSrc": "",
-    "tags": ["Texas Robotics", "Formal"],
-    "category": "social"
+    "tags": [
+      "Texas Robotics",
+      "Formal"
+    ]
   },
   {
     "id": "robo-rumble",
     "title": "Combat Robotics",
     "kicker": "robo rumble",
-    "date": "2025",
     "description": "Custom combat robot engineered for high-energy kinetic impact resistance, custom armor machining, and responsive RF drive systems.",
     "mediaType": "image",
     "mediaSrc": "gallery/img_6853/img_6853-media-1793313716476.jpg",
     "posterSrc": "",
-    "tags": ["Combat Robotics", "CAD", "Machining"],
-    "category": "technical"
+    "tags": [
+      "Combat Robotics",
+      "CAD",
+      "Machining"
+    ]
   },
   {
     "id": "world-cup",
     "title": "Cape Verde World Cup Game",
     "kicker": "sports",
-    "date": "2024",
     "description": "Supporting the Cape Verde national squad in international tournament competition and celebrating historic athletic milestones.",
     "mediaType": "image",
     "mediaSrc": "images/gallery/img_2191/img_2191-media-1791594477503.jpg",
     "posterSrc": "",
-    "tags": ["Sports", "Travel"],
-    "category": "social"
+    "tags": [
+      "Sports",
+      "Travel"
+    ]
   },
   {
     "id": "isle-royale",
     "title": "Isle Royale National Park",
     "kicker": "adventures",
-    "date": "2024",
     "description": "Remote wilderness backpacking expedition traversing rugged trails across Lake Superior's Isle Royale National Park.",
     "mediaType": "image",
     "mediaSrc": "gallery/img_6755/img_6755-media-1793313736354.jpg",
     "posterSrc": "",
-    "tags": ["Backpacking", "Wilderness", "Outdoors"],
-    "category": "social"
+    "tags": [
+      "Backpacking",
+      "Wilderness",
+      "Outdoors"
+    ]
   },
   {
     "id": "onedof-hapkit",
     "title": "Longhorn Hapkit",
     "kicker": "hero lab",
-    "date": "2025",
     "description": "Single degree-of-freedom haptic education device manufactured for kinematics, impedance control, and robotics coursework at UT Austin.",
     "mediaType": "image",
     "mediaSrc": "gallery/img_2208/img_2208-media-1793313702620.jpg",
     "posterSrc": "",
-    "tags": ["Haptics", "HERO Lab", "Mechatronics"],
-    "category": "technical"
+    "tags": [
+      "Haptics",
+      "HERO Lab",
+      "Mechatronics"
+    ]
   },
   {
     "id": "monkey-bridge",
     "title": "Pioneering Bridge",
     "kicker": "scouting",
-    "date": "2023",
     "description": "Suspended timber monkey bridge engineered using traditional timber lashings, structural friction tensioning, and heavy cordage.",
     "mediaType": "image",
     "mediaSrc": "gallery/img_0875/img_0875-media-1793313738605.jpg",
     "posterSrc": "",
-    "tags": ["Pioneering", "Woodwork", "Structures"],
-    "category": "social"
+    "tags": [
+      "Pioneering",
+      "Woodwork",
+      "Structures"
+    ]
   },
   {
     "id": "buck-converter",
     "title": "Buck Converter Class Project",
     "kicker": "ut austin",
-    "date": "2024",
     "description": "Switched-mode DC-DC step-down buck converter designed, simulated, and assembled with custom PCB layout, magnetic inductor tuning, and thermal heatsinking.",
     "mediaType": "image",
     "mediaSrc": "gallery/img_1417/img_1417-media-1793313726775.jpg",
     "posterSrc": "",
-    "tags": ["PCB Design", "Power Electronics"],
-    "category": "technical"
+    "tags": [
+      "PCB Design",
+      "Power Electronics"
+    ]
   }
 ]
