@@ -164,9 +164,10 @@ const publish = async (request, env) => {
 
   const body = await readJson(request);
   const updatedFiles = [];
+  let normalizedProjects = null;
 
   if (body.projects || body.gallery) {
-    const normalizedProjects = normalizeProjects(body.projects || body.gallery);
+    normalizedProjects = normalizeProjects(body.projects || body.gallery);
     await putContent(env, 'gallery/projects.json', serializeProjects(normalizedProjects), 'Update gallery projects from /admin');
     updatedFiles.push('gallery/projects.json');
   }
@@ -181,7 +182,7 @@ const publish = async (request, env) => {
     ? `Published changes to ${updatedFiles.join(', ')}.`
     : 'No content received to publish.';
 
-  return json({ message }, 200);
+  return json({ message, ...(normalizedProjects ? { projects: normalizedProjects } : {}) }, 200);
 };
 
 const upload = async (request, env) => {

@@ -66,6 +66,7 @@
   const publishStatus = document.querySelector('[data-publish-status]');
   const editorTitle = document.querySelector('[data-editor-title]');
   const editorMeta = document.querySelector('[data-editor-meta]');
+  const previewModeEl = document.querySelector('[data-preview-mode]');
 
   // Progress Banner & Mobile Navigation elements
   const progressBanner = document.querySelector('[data-upload-progress]');
@@ -201,12 +202,12 @@
     return `${API_BASE}${path}`;
   };
 
-  const normalizeTags = (val) => {
-    if (Array.isArray(val)) return val.map((t) => String(t).trim()).filter(Boolean);
-    return String(val || '').split(',').map((t) => t.trim()).filter(Boolean);
-  };
+  const Gallery = window.PortfolioGallery || {};
+
+  const normalizeTags = (val) => (Gallery.normalizeTags ? Gallery.normalizeTags(val) : (Array.isArray(val) ? val : String(val || '').split(',').map((t) => t.trim()).filter(Boolean)));
 
   const normalizeCategory = (val) => {
+    if (Gallery.normalizeCategory) return Gallery.normalizeCategory(val);
     const normalized = String(val || '').trim().toLowerCase();
     if (normalized === 'social' || normalized === 'blog' || normalized === 'social/blog') {
       return 'social';
@@ -226,6 +227,7 @@
   };
 
   const sanitizeLinkUrl = (raw) => {
+    if (Gallery.sanitizeLinkUrl) return Gallery.sanitizeLinkUrl(raw);
     const val = String(raw || '').trim();
     if (!val) return '';
     if (/^(https?:\/\/|mailto:|tel:|\/|#)/i.test(val)) return val;
@@ -566,6 +568,7 @@
   });
 
   const dedupeProjects = (projects) => {
+    if (Gallery.dedupeProjects) return Gallery.dedupeProjects(projects);
     if (!Array.isArray(projects)) return [];
     const seen = new Set();
     return projects.filter((p) => {
@@ -576,6 +579,8 @@
     }).map((p) => ({
       ...p,
       date: p && p.date ? String(p.date).trim() : '',
+      link: sanitizeLinkUrl(p?.link || p?.url || ''),
+      linkLabel: String(p?.linkLabel || '').trim(),
       category: normalizeCategory(p?.category)
     }));
   };
@@ -676,12 +681,14 @@
       if (!Array.isArray(data) || !data.length) return;
 
       latestLiveData = data;
-      const canonicalStr = JSON.stringify(data);
-      const localStr = JSON.stringify(state.projects);
+      const canonicalNormalized = dedupeProjects(data);
+      const localNormalized = dedupeProjects(state.projects);
+      const canonicalStr = JSON.stringify(canonicalNormalized);
+      const localStr = JSON.stringify(localNormalized);
 
       // If local state is still the default seed or empty, automatically sync to live!
       if (isSeedState(state.projects)) {
-        state.projects = dedupeProjects(deepClone(data));
+        state.projects = deepClone(canonicalNormalized);
         state.selectedId = state.projects[0]?.id || '';
         persistState();
         markSaved();
@@ -813,6 +820,7 @@
     date: new Date().getFullYear().toString(),
     description: '',
     link: '',
+    linkLabel: '',
     category: state.categoryFilter === 'social' ? 'social' : 'technical',
     mediaType: 'image',
     mediaSrc: 'gallery/new-project/image.jpg',
@@ -884,6 +892,7 @@
         date: new Date().getFullYear().toString(),
         description: '',
         link: '',
+        linkLabel: '',
         category: state.categoryFilter === 'social' ? 'social' : 'technical',
         mediaType: isVideo ? 'video' : 'image',
         mediaSrc: mediaSrcPath,
@@ -1028,8 +1037,18 @@
     document.querySelectorAll('[data-filter-kind]').forEach((button) => {
       button.classList.toggle('is-active', button.dataset.filterKind === state.mediaFilter);
     });
+    const counts = {
+      all: state.projects.length,
+      technical: state.projects.filter((p) => normalizeCategory(p.category) === 'technical').length,
+      social: state.projects.filter((p) => normalizeCategory(p.category) === 'social').length
+    };
+    const labels = { all: 'all', technical: 'projects', social: 'blog' };
     document.querySelectorAll('[data-filter-category]').forEach((button) => {
-      button.classList.toggle('is-active', button.dataset.filterCategory === (state.categoryFilter || 'all'));
+      const cat = button.dataset.filterCategory || 'all';
+      button.classList.toggle('is-active', cat === (state.categoryFilter || 'all'));
+      if (labels[cat]) {
+        button.textContent = `${labels[cat]} (${counts[cat] ?? 0})`;
+      }
     });
   };
 
@@ -1429,6 +1448,13 @@
 
       top.append(pos, title, catBadge, badge);
 
+      if (item.link && item.link.trim()) {
+        const linkBadge = document.createElement('span');
+        linkBadge.className = 'admin-item-badge has-link';
+        linkBadge.textContent = 'link';
+        top.append(linkBadge);
+      }
+
       const kickerDate = [item.kicker, item.date].filter(Boolean).join(' · ');
       const kicker = document.createElement('div');
       kicker.className = 'admin-item-meta';
@@ -1578,7 +1604,9 @@
     const dateInput = makeInput(project.date || '');
     dateInput.placeholder = 'e.g. 2025';
     const linkInput = makeInput(project.link || '');
-    linkInput.placeholder = 'https://... (opens in new tab on click)';
+    linkInput.placeholder = 'https://... (shown as direct corner pill + in detail view)';
+    const linkLabelInput = makeInput(project.linkLabel || '');
+    linkLabelInput.placeholder = 'e.g. GitHub, Demo, Paper (default: view)';
     const mediaTypeSelect = makeSelect([
       { value: 'image', label: 'Image (JPG, PNG, WebP, GIF)' },
       { value: 'video', label: 'Video (MP4, WebM, QuickTime)' }
@@ -1597,7 +1625,8 @@
       field('project title (optional)', titleInput),
       field('kicker / organization (optional)', kickerInput),
       field('date / year (optional)', dateInput),
-      field('project link / destination URL (optional, opens in new tab)', linkInput),
+      field('project link / destination URL (optional)', linkInput),
+      field('link button label (optional)', linkLabelInput),
       field('media type', mediaTypeSelect),
       field('gallery category', categorySelect),
       field('media source file (image or video)', mediaSrcInput),
@@ -1609,14 +1638,14 @@
     fields[0].classList.add('full');
     fields[1].classList.add('full');
     fields[4].classList.add('full');
-    fields[7].classList.add('full');
     fields[8].classList.add('full');
     fields[9].classList.add('full');
     fields[10].classList.add('full');
+    fields[11].classList.add('full');
 
     const note = document.createElement('div');
     note.className = 'admin-note';
-    note.textContent = 'All text fields (Title, Kicker, Date, Description, Tags, Link) are optional. If left blank, the project displays as a clean 1:1 image or video gallery tile on the site.';
+    note.textContent = 'Smart display: entries with a description or tags flip to reveal the journal card; photo-only entries stay clean and open the full lightbox on click without placeholder text. Any Link appears directly in the top-right corner.';
 
     const uploadPanel = document.createElement('div');
     uploadPanel.className = 'admin-section';
@@ -1744,6 +1773,7 @@
         item.mediaSrc = normalizeAssetPath(mediaSrcInput.value.trim());
         item.posterSrc = normalizeAssetPath(posterSrcInput.value.trim());
         item.link = linkInput.value.trim();
+        item.linkLabel = linkLabelInput.value.trim();
         item.tags = normalizeTags(tagsInput.value);
         item.description = descTextarea.value.trim();
         return item;
@@ -1756,7 +1786,7 @@
       renderPreview();
     };
 
-    [idInput, titleInput, kickerInput, dateInput, linkInput, mediaTypeSelect, categorySelect, mediaSrcInput, posterSrcInput, tagsInput, descTextarea]
+    [idInput, titleInput, kickerInput, dateInput, linkInput, linkLabelInput, mediaTypeSelect, categorySelect, mediaSrcInput, posterSrcInput, tagsInput, descTextarea]
       .forEach((input) => {
         input.addEventListener('input', commit);
         input.addEventListener('change', commit);
@@ -1779,162 +1809,58 @@
       empty.className = 'admin-empty';
       empty.textContent = 'Preview will appear here.';
       previewCard.replaceChildren(empty);
+      if (previewModeEl) previewModeEl.textContent = '';
+      if (toggleFlipBtn) toggleFlipBtn.disabled = true;
       return;
     }
 
-    const kicker = (project.kicker || '').trim();
-    const date = (project.date || '').trim();
-    const kickerDate = kicker && date ? `${kicker} · ${date}` : (kicker || date);
-    const title = (project.title || '').trim();
-    const desc = (project.description || '').trim();
-    const link = (project.link || '').trim();
-    const tags = Array.isArray(project.tags) ? project.tags.filter(Boolean) : normalizeTags(project.tags);
+    const caps = Gallery.getProjectCapabilities
+      ? Gallery.getProjectCapabilities(project)
+      : { isFlippable: Boolean(project.description || project.tags?.length), hasLink: Boolean(project.link) };
 
-    const card = document.createElement('article');
-    card.className = `admin-preview-card project-card ${state.previewHover ? 'is-hovered' : ''} ${state.previewFlipped ? 'is-flipped' : ''}`;
-    card.setAttribute('tabindex', '0');
-    card.setAttribute('role', 'button');
-    card.setAttribute('aria-expanded', state.previewFlipped ? 'true' : 'false');
-    card.setAttribute('aria-label', `Preview: click to flip ${title || 'project'}`);
-
-    const inner = document.createElement('div');
-    inner.className = 'project-card-inner';
-
-    // FRONT FACE
-    const front = document.createElement('div');
-    front.className = 'project-card-front';
-
-    const mediaSrc = previewAssetPath(project.mediaSrc);
-    const posterSrc = previewAssetPath(project.posterSrc);
-    const isVideo = project.mediaType === 'video' || /\.(mp4|webm|mov)$/i.test(project.mediaSrc || '');
-
-    if (isVideo) {
-      const video = document.createElement('video');
-      video.className = 'project-img';
-      video.autoplay = true;
-      video.loop = true;
-      video.muted = true;
-      video.playsInline = true;
-      if (posterSrc) video.poster = posterSrc;
-
-      const source = document.createElement('source');
-      source.src = mediaSrc;
-      source.type = mediaSrc.endsWith('.webm') ? 'video/webm' : 'video/mp4';
-      video.append(source);
-
-      const fallbackImg = document.createElement('img');
-      fallbackImg.src = posterSrc || mediaSrc;
-      fallbackImg.alt = title || 'Project preview';
-      fallbackImg.className = 'project-img';
-      video.append(fallbackImg);
-
-      front.append(video);
-    } else {
-      const img = document.createElement('img');
-      img.className = 'project-img';
-      img.src = mediaSrc || '';
-      img.alt = title || 'Project image';
-      front.append(img);
+    if (!caps.isFlippable && state.previewFlipped) {
+      state.previewFlipped = false;
     }
 
-    if (kicker || date || title) {
-      const overlay = document.createElement('div');
-      overlay.className = 'project-overlay';
+    if (toggleFlipBtn) {
+      toggleFlipBtn.disabled = !caps.isFlippable;
+      toggleFlipBtn.title = caps.isFlippable
+        ? 'Flip preview card between front and back journal entry'
+        : 'Photo-only entries open the lightbox on click instead of flipping to an empty back face';
+    }
 
-      if (kicker || date) {
-        const metaRow = document.createElement('div');
-        metaRow.className = 'project-overlay-meta';
+    if (previewModeEl) {
+      const modeText = caps.isFlippable ? 'Journal Flip Card' : 'Photo Lightbox';
+      const linkSuffix = caps.hasLink ? ' · Direct Link Pill' : '';
+      previewModeEl.replaceChildren();
+      const label = document.createElement('span');
+      label.textContent = 'Output Mode: ';
+      const strong = document.createElement('strong');
+      strong.textContent = `${modeText}${linkSuffix}`;
+      previewModeEl.append(label, strong);
+    }
 
-        if (kicker) {
-          const kEl = document.createElement('p');
-          kEl.className = 'project-kicker';
-          kEl.textContent = kicker;
-          metaRow.append(kEl);
+    const card = Gallery.createProjectCardElement(project, {
+      resolveAssetPath: previewAssetPath,
+      isPreview: true,
+      previewHover: state.previewHover,
+      previewFlipped: state.previewFlipped,
+      onSurfaceClick: (_e, clickedProject, clickedCard, itemCaps) => {
+        if (!itemCaps.isFlippable) {
+          if (Gallery.openLightbox) {
+            Gallery.openLightbox([clickedProject], 0, previewAssetPath);
+          }
+          return;
         }
-
-        if (date) {
-          const dEl = document.createElement('span');
-          dEl.className = 'project-date';
-          dEl.textContent = date;
-          metaRow.append(dEl);
+        state.previewFlipped = !state.previewFlipped;
+        clickedCard.classList.toggle('is-flipped', state.previewFlipped);
+        const surface = clickedCard.querySelector('.project-card-surface');
+        if (surface) surface.setAttribute('aria-expanded', state.previewFlipped ? 'true' : 'false');
+      },
+      onExpandClick: (clickedProject) => {
+        if (Gallery.openLightbox) {
+          Gallery.openLightbox([clickedProject], 0, previewAssetPath);
         }
-
-        overlay.append(metaRow);
-      }
-
-      if (title) {
-        const tEl = document.createElement('h2');
-        tEl.className = 'project-title';
-        tEl.textContent = title;
-        overlay.append(tEl);
-      }
-
-      front.append(overlay);
-    }
-
-    // BACK FACE (DARK TAN JOURNAL ENTRY)
-    const back = document.createElement('div');
-    back.className = 'project-card-back';
-
-    const backHeader = document.createElement('div');
-    backHeader.className = 'project-back-header';
-
-    const backKicker = document.createElement('span');
-    backKicker.className = 'project-back-kicker';
-    backKicker.textContent = kickerDate || 'FIELD NOTE';
-    backHeader.append(backKicker);
-
-    const backBody = document.createElement('div');
-    backBody.className = 'project-back-body';
-
-    const backTitle = document.createElement('h3');
-    backTitle.className = 'project-back-title';
-    backTitle.textContent = title || 'Project';
-    backBody.append(backTitle);
-
-    const backDesc = document.createElement('p');
-    backDesc.className = 'project-back-desc';
-    backDesc.textContent = desc || 'No entry details recorded yet.';
-    backBody.append(backDesc);
-
-    if (link) {
-      const backLink = document.createElement('a');
-      backLink.href = link;
-      backLink.target = '_blank';
-      backLink.rel = 'noopener noreferrer';
-      backLink.className = 'project-back-link';
-      backLink.textContent = '→ view project ↗';
-      backLink.addEventListener('click', (e) => e.stopPropagation());
-      backBody.append(backLink);
-    }
-
-    if (tags.length) {
-      const backTags = document.createElement('p');
-      backTags.className = 'project-back-tags';
-      backTags.textContent = tags.join(', ');
-      backBody.append(backTags);
-    }
-
-    back.append(backHeader, backBody);
-    inner.append(front, back);
-    card.append(inner);
-
-    const toggleFlip = () => {
-      state.previewFlipped = !state.previewFlipped;
-      card.classList.toggle('is-flipped', state.previewFlipped);
-      card.setAttribute('aria-expanded', state.previewFlipped ? 'true' : 'false');
-    };
-
-    card.addEventListener('click', (e) => {
-      if (e.target.closest('a')) return;
-      toggleFlip();
-    });
-
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        if (e.target.closest('a')) return;
-        e.preventDefault();
-        toggleFlip();
       }
     });
 
@@ -1946,11 +1872,18 @@
       testBar.className = 'admin-preview-link-bar';
       previewCard.after(testBar);
     }
-    if (project.link && project.link.trim()) {
-      testBar.innerHTML = `<a class="admin-btn admin-btn-small admin-btn-link-test" href="${project.link.trim()}" target="_blank" rel="noopener noreferrer">test link: ${project.link.trim()} ↗</a>`;
+    const cleanLink = sanitizeLinkUrl(project.link);
+    if (cleanLink) {
+      const testAnchor = document.createElement('a');
+      testAnchor.className = 'admin-btn admin-btn-small admin-btn-link-test';
+      testAnchor.href = cleanLink;
+      testAnchor.target = '_blank';
+      testAnchor.rel = 'noopener noreferrer';
+      testAnchor.textContent = `test link: ${cleanLink} ↗`;
+      testBar.replaceChildren(testAnchor);
       testBar.hidden = false;
     } else {
-      testBar.innerHTML = '';
+      testBar.replaceChildren();
       testBar.hidden = true;
     }
   };
@@ -1987,60 +1920,10 @@
   };
 
   const exportProjectsHtml = () => {
-    const htmlArticles = state.projects.map((p, idx) => {
-      const isVideo = p.mediaType === 'video' || /\.(mp4|webm|mov)$/i.test(p.mediaSrc || '');
-      const title = (p.title || '').trim();
-      const kicker = (p.kicker || '').trim();
-      const date = (p.date || '').trim();
-      const kickerDate = kicker && date ? `${kicker} · ${date}` : (kicker || date);
-      const desc = (p.description || '').trim();
-      const link = (p.link || '').trim();
-      const tags = Array.isArray(p.tags) ? p.tags.filter(Boolean) : normalizeTags(p.tags);
-      const category = normalizeCategory(p.category);
+    const fullSnippet = Gallery.serializeProjectsHtml
+      ? Gallery.serializeProjectsHtml(state.projects)
+      : JSON.stringify(state.projects, null, 2);
 
-      const mediaHtml = isVideo
-        ? `        <video class="project-img" autoplay loop muted playsinline preload="metadata"${p.posterSrc ? ` poster="${p.posterSrc}"` : ''}>
-          <source src="${p.mediaSrc}" type="video/mp4" />
-          <img src="${p.posterSrc || p.mediaSrc}" alt="${title || 'Project video'}" class="project-img" loading="lazy" decoding="async" />
-        </video>`
-        : `        <img src="${p.mediaSrc}" alt="${title || 'Project image'}" class="project-img" ${idx < 3 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.closest('.project-card')?.remove()" />`;
-
-      const overlayMetaHtml = (kicker || date)
-        ? `<div class="project-overlay-meta">${kicker ? `<p class="project-kicker">${kicker}</p>` : ''}${date ? `<span class="project-date">${date}</span>` : ''}</div>\n          `
-        : '';
-
-      const frontOverlayHtml = (kicker || date || title)
-        ? `\n        <div class="project-overlay">\n          ${overlayMetaHtml}${title ? `<h2 class="project-title">${title}</h2>` : ''}\n        </div>`
-        : '';
-
-      const linkHtml = link
-        ? `\n          <a href="${link}" target="_blank" rel="noopener noreferrer" class="project-back-link" onclick="event.stopPropagation()">→ view project ↗</a>`
-        : '';
-
-      const tagsHtml = tags.length
-        ? `\n          <p class="project-back-tags">${tags.join(', ')}</p>`
-        : '';
-
-      return `      <article class="project-card" data-category="${category}" tabindex="0" role="button" aria-expanded="false" aria-label="Click to flip ${title || 'project'}">
-        <div class="project-card-inner">
-          <div class="project-card-front">
-${mediaHtml}${frontOverlayHtml}
-          </div>
-          <div class="project-card-back">
-            <div class="project-back-header">
-              <span class="project-back-kicker">${kickerDate || 'FIELD NOTE'}</span>
-            </div>
-            <div class="project-back-body">
-              <h3 class="project-back-title">${title || 'Project'}</h3>
-              <p class="project-back-desc">${desc || 'No entry details recorded yet.'}</p>${linkHtml}${tagsHtml}
-            </div>
-          </div>
-        </div>
-      </article>`;
-    }).join('\n\n');
-
-    const fullSnippet = `<!-- GALLERY PROJECTS GRID -->\n<div class="projects-grid">\n${htmlArticles}\n</div>`;
-    
     const blob = new Blob([fullSnippet], { type: 'text/html' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -2094,17 +1977,31 @@ ${mediaHtml}${frontOverlayHtml}
         return;
       }
 
+      const hadSocial = state.projects.some((p) => normalizeCategory(p.category) === 'social');
+      const hadLink = state.projects.some((p) => Boolean((p.link || '').trim()));
+      const returnedProjects = Array.isArray(result?.projects) ? result.projects : null;
+      const workerStrippedFields = returnedProjects
+        ? (
+          (hadSocial && !returnedProjects.some((p) => p.category === 'social')) ||
+          (hadLink && !returnedProjects.some((p) => Boolean(p.link)))
+        )
+        : (hadSocial || hadLink);
+
       markSaved();
       latestLiveData = deepClone(state.projects);
       hideSyncBanner();
-      const successMsg = result.message || 'Published projects to gallery/projects.json.';
+      const baseMsg = result.message || 'Published projects to gallery/projects.json.';
+      const successMsg = (!returnedProjects || workerStrippedFields)
+        ? `${baseMsg} Note: if categories or links disappear after publishing, deploy the latest worker (npx wrangler deploy).`
+        : baseMsg;
       if (publishStatus) publishStatus.textContent = successMsg;
       showProgressBanner({
-        title: '✓ Gallery Published Live!',
+        title: workerStrippedFields && returnedProjects ? '⚠️ Published, but Worker stripped fields' : '✓ Gallery Published Live!',
         progress: 100,
         detail: `${successMsg} Changes will be visible on your live site within ~30-60 seconds.`,
         isBusy: false,
-        isSuccess: true
+        isSuccess: !(workerStrippedFields && returnedProjects),
+        isError: Boolean(workerStrippedFields && returnedProjects)
       });
     } catch {
       const netMsg = 'Network error reaching publish endpoint. Verify worker API URL and CORS configuration.';

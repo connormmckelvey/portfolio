@@ -83,6 +83,7 @@ const normalizeProjects = (projects) => {
       date: String(project.date || '').trim(),
       description: String(project.description || '').trim(),
       link: String(project.link || project.url || '').trim(),
+      linkLabel: String(project.linkLabel || '').trim(),
       category: normalizeCategory(project.category),
       mediaType: String(project.mediaType || 'image').toLowerCase() === 'video' ? 'video' : 'image',
       mediaSrc,

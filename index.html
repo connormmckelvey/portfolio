@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Courier+Prime:wght@400;700&family=Dela+Gothic+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="gallery/gallery.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html {
@@ -152,318 +153,6 @@
       padding: 100px clamp(24px, 6vw, 96px);
       min-height: 100vh;
       width: 100%;
-    }
-    .gallery-controls {
-      max-width: 1300px;
-      margin: 0 auto 32px;
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .btn-gallery-toggle {
-      font-family: 'Courier Prime', monospace;
-      font-size: clamp(11px, 1vw, 13px);
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #1A2E23;
-      padding: 8px 16px;
-      border: 1px solid rgba(26, 46, 35, 0.35);
-      background: rgba(26, 46, 35, 0.06);
-      border-radius: 0;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-    }
-    .btn-gallery-toggle:hover {
-      background: rgba(26, 46, 35, 0.14);
-      border-color: #1A2E23;
-    }
-    .btn-gallery-toggle.is-active {
-      background: #1A2E23;
-      color: #EAE6DF;
-      border-color: #1A2E23;
-      box-shadow: 0 4px 20px rgba(26, 46, 35, 0.2);
-    }
-    .btn-gallery-toggle.is-active:hover {
-      background: #243E30;
-      border-color: #243E30;
-    }
-    .btn-gallery-toggle:focus-visible {
-      outline: 2px solid #1A2E23;
-      outline-offset: 3px;
-    }
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
-      max-width: 1300px;
-      margin: 0 auto;
-    }
-    @media (max-width: 1024px) {
-      .projects-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 28px;
-      }
-    }
-    @media (max-width: 640px) {
-      .projects-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-    }
-    /* ─── 3D FLIP GALLERY CARDS ─── */
-    .project-card {
-      position: relative;
-      aspect-ratio: 1 / 1;
-      width: 100%;
-      perspective: 1200px;
-      -webkit-perspective: 1200px;
-      cursor: pointer;
-      display: block;
-      box-sizing: border-box;
-      outline: none;
-      background: transparent;
-      user-select: none;
-    }
-    .project-card[hidden] {
-      display: none;
-    }
-
-    .project-card:focus-visible .project-card-front,
-    .project-card:focus-visible .project-card-back {
-      border-color: #1A2E23;
-      box-shadow: 0 0 0 2px #EAE6DF, 0 0 0 4px #1A2E23;
-    }
-
-    .project-card-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transform-style: preserve-3d;
-      -webkit-transform-style: preserve-3d;
-      transition: transform 0.65s cubic-bezier(0.34, 1.15, 0.64, 1);
-      z-index: 1;
-    }
-    .project-card.is-flipped .project-card-inner {
-      transform: rotateY(180deg);
-    }
-
-    /* FRONT & BACK FACES */
-    .project-card-front,
-    .project-card-back {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      box-sizing: border-box;
-      border: 2px solid rgba(26, 46, 35, 0.5);
-      border-radius: 0;
-      overflow: hidden;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
-      background: #1A2E23;
-    }
-
-    .project-card:hover .project-card-front,
-    .project-card:hover .project-card-back {
-      border-color: #1A2E23;
-      box-shadow: 0 8px 26px rgba(26, 46, 35, 0.2);
-    }
-
-    /* FRONT FACE */
-    .project-card-front {
-      transform: rotateY(0deg);
-      z-index: 2;
-    }
-    .project-card.is-flipped .project-card-front {
-      pointer-events: none;
-    }
-
-    .project-img,
-    video.project-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .project-card:hover .project-img {
-      transform: scale(1.05);
-    }
-
-    .project-overlay {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      width: 100%;
-      box-sizing: border-box;
-      background: #1A2E23;
-      border-top: 1.5px solid rgba(220, 215, 206, 0.35);
-      border-radius: 0;
-      padding: 14px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      opacity: 0;
-      transform: translateY(100%);
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
-      z-index: 2;
-      pointer-events: none;
-    }
-    .project-card:hover .project-overlay,
-    .project-card:focus-visible .project-overlay {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .project-card.is-flipped .project-overlay {
-      opacity: 0 !important;
-      transform: translateY(100%) !important;
-    }
-    .project-overlay-meta {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      width: 100%;
-    }
-    .project-kicker {
-      font-family: 'Courier Prime', monospace;
-      font-size: 11px;
-      font-weight: 700;
-      color: #A3B899;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin: 0;
-      line-height: 1.2;
-    }
-    .project-date {
-      font-family: 'Courier Prime', monospace;
-      font-size: 11px;
-      font-weight: 700;
-      color: #A3B899;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      line-height: 1.2;
-      margin-left: auto;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .project-title {
-      font-family: 'Courier Prime', monospace;
-      font-size: clamp(14px, 1.25vw, 17px);
-      font-weight: 700;
-      color: #EAE6DF;
-      line-height: 1.35;
-      letter-spacing: 0.03em;
-      margin: 0;
-    }
-
-    /* BACK FACE (DARK TAN JOURNAL ENTRY) */
-    .project-card-back {
-      transform: rotateY(180deg);
-      z-index: 1;
-      background: #C2B29A;
-      color: #1A2E23;
-      border: 2px solid rgba(26, 46, 35, 0.5);
-      padding: clamp(18px, 2.4vw, 26px);
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-    }
-    .project-card:not(.is-flipped) .project-card-back {
-      pointer-events: none;
-    }
-    .project-card:hover .project-card-back {
-      border-color: #1A2E23;
-      box-shadow: 0 8px 24px rgba(26, 46, 35, 0.16);
-    }
-
-    .project-back-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      border-bottom: 1px solid rgba(26, 46, 35, 0.2);
-      padding-bottom: 6px;
-      margin-bottom: 12px;
-    }
-    .project-back-kicker {
-      font-family: 'Courier Prime', monospace;
-      font-size: 11px;
-      font-weight: 700;
-      color: #3B5242;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin: 0;
-    }
-
-    .project-back-body {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      overflow-y: auto;
-      padding-right: 4px;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(26, 46, 35, 0.3) transparent;
-    }
-    .project-back-body::-webkit-scrollbar {
-      width: 4px;
-    }
-    .project-back-body::-webkit-scrollbar-thumb {
-      background: rgba(26, 46, 35, 0.3);
-    }
-    .project-back-title {
-      font-family: 'Courier Prime', monospace;
-      font-size: clamp(14px, 1.2vw, 16px);
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: #1A2E23;
-      text-transform: uppercase;
-      line-height: 1.3;
-      margin: 0;
-    }
-    .project-back-desc {
-      font-family: 'Courier Prime', monospace;
-      font-size: clamp(11.5px, 0.95vw, 13px);
-      color: #1A2E23;
-      line-height: 1.65;
-      opacity: 0.95;
-      margin: 0;
-    }
-    .project-back-tags {
-      margin-top: auto;
-      padding-top: 8px;
-      border-top: 1px dashed rgba(26, 46, 35, 0.2);
-      font-family: 'Courier Prime', monospace;
-      font-size: 11px;
-      color: #3B5242;
-      letter-spacing: 0.03em;
-      line-height: 1.45;
-      margin-bottom: 0;
-    }
-    .project-back-link {
-      font-family: 'Courier Prime', monospace;
-      font-size: 11px;
-      font-weight: 700;
-      color: #1A2E23;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-top: 8px;
-      display: inline-block;
-      transition: color 0.2s ease;
-    }
-    .project-back-link:hover {
-      color: #3B5242;
     }
 
     /* ─── ABOUT SECTION (WARM PARCHMENT BACKGROUND) ─── */
@@ -673,76 +362,92 @@
     <div class="gallery-controls" role="group" aria-label="Filter gallery by category">
       <button type="button" class="btn-gallery-toggle is-active" data-category-toggle="technical" aria-pressed="true">Projects</button>
       <button type="button" class="btn-gallery-toggle" data-category-toggle="social" aria-pressed="false">Blog</button>
+      <button type="button" class="btn-gallery-toggle" data-category-toggle="all" aria-pressed="false">All</button>
     </div>
     <div class="projects-grid">
-      <article class="project-card" data-category="technical" tabindex="0" role="button" aria-expanded="false" aria-label="Click to flip Surgical Cleaning Robot">
+      <article class="project-card is-flippable" data-category="technical" data-card-mode="flip">
         <div class="project-card-inner">
           <div class="project-card-front">
-            <img src="gallery/img_2575/img_2575-media-1793313698213.jpg" alt="Surgical Cleaning Robot" class="project-img" loading="eager" fetchpriority="high" decoding="async" onerror="this.closest('.project-card')?.remove()" />
+            <img src="gallery/img_2575/img_2575-media-1793313698213.jpg" alt="Autonomous Operating Room Cleaning" class="project-img" loading="eager" fetchpriority="high" decoding="async" onerror="this.closest('.project-card')?.remove()" />
+            <button type="button" class="project-card-surface" aria-expanded="false" aria-label="View details for Autonomous Operating Room Cleaning"></button>
+            <span class="project-front-hint" aria-hidden="true">details ↻</span>
             <div class="project-overlay">
               <div class="project-overlay-meta">
                 <p class="project-kicker">hero lab</p>
                 <span class="project-date">2025</span>
               </div>
-              <h2 class="project-title">Surgical Cleaning Robot</h2>
+              <h2 class="project-title">Autonomous Operating Room Cleaning</h2>
             </div>
           </div>
           <div class="project-card-back">
             <div class="project-back-header">
               <span class="project-back-kicker">hero lab · 2025</span>
+              <div class="project-back-controls">
+                <button type="button" class="project-back-btn" data-flip-back>flip ↻</button>
+              </div>
             </div>
             <div class="project-back-body">
-              <h3 class="project-back-title">Surgical Cleaning Robot</h3>
+              <h3 class="project-back-title">Autonomous Operating Room Cleaning</h3>
               <p class="project-back-desc">Autonomous operating room cleaning robotic arm developed at HERO Lab, Texas Robotics, designed for sterile environments and medical tool sanitation.</p>
-              <p class="project-back-tags">Robotics, ROS2, HERO Lab</p>
+              <p class="project-back-tags">Screw axis motion planning, imitation learning, ROS 2, computer vision</p>
             </div>
           </div>
         </div>
       </article>
-      <article class="project-card" data-category="technical" tabindex="0" role="button" aria-expanded="false" aria-label="Click to flip Haptic Education Device">
+      <article class="project-card is-flippable" data-category="technical" data-card-mode="flip">
         <div class="project-card-inner">
           <div class="project-card-front">
-            <img src="images/gallery/img_2149/img_2149-media-1791594495612.jpg" alt="Haptic Education Device" class="project-img" loading="eager" fetchpriority="high" decoding="async" />
+            <img src="images/gallery/img_2149/img_2149-media-1791594495612.jpg" alt="Longhorn Hapkit" class="project-img" loading="eager" fetchpriority="high" decoding="async" />
+            <button type="button" class="project-card-surface" aria-expanded="false" aria-label="View details for Longhorn Hapkit"></button>
+            <span class="project-front-hint" aria-hidden="true">details ↻</span>
             <div class="project-overlay">
               <div class="project-overlay-meta">
                 <p class="project-kicker">hero lab</p>
                 <span class="project-date">2025</span>
               </div>
-              <h2 class="project-title">Haptic Education Device</h2>
+              <h2 class="project-title">Longhorn Hapkit</h2>
             </div>
           </div>
           <div class="project-card-back">
             <div class="project-back-header">
               <span class="project-back-kicker">hero lab · 2025</span>
+              <div class="project-back-controls">
+                <button type="button" class="project-back-btn" data-flip-back>flip ↻</button>
+              </div>
             </div>
             <div class="project-back-body">
-              <h3 class="project-back-title">Haptic Education Device</h3>
-              <p class="project-back-desc">2-DOF educational haptic device demonstrating force feedback and virtual physics. Features custom serial communication protocol and 100Hz real-time control loop.</p>
-              <p class="project-back-tags">Haptics, Firmware, C++</p>
+              <h3 class="project-back-title">Longhorn Hapkit</h3>
+              <p class="project-back-desc">Open source 2-DOF educational haptic device demonstrating force feedback and virtual physics. Features Haplink, a custom, low latency communication protocol published on the Arduino Library.</p>
+              <p class="project-back-tags">Haptics, Communication Protocol, Engineering Education, Firmware, C++</p>
             </div>
           </div>
         </div>
       </article>
-      <article class="project-card" data-category="technical" tabindex="0" role="button" aria-expanded="false" aria-label="Click to flip Vibrotactile Feedback Wearable">
+      <article class="project-card is-flippable" data-category="technical" data-card-mode="flip">
         <div class="project-card-inner">
           <div class="project-card-front">
-            <img src="images/gallery/img_2468/img_2468-media-1791594434766.jpg" alt="Vibrotactile Feedback Wearable" class="project-img" loading="eager" fetchpriority="high" decoding="async" />
+            <img src="images/gallery/img_2468/img_2468-media-1791594434766.jpg" alt="Electromyography Guidance Band" class="project-img" loading="eager" fetchpriority="high" decoding="async" />
+            <button type="button" class="project-card-surface" aria-expanded="false" aria-label="View details for Electromyography Guidance Band"></button>
+            <span class="project-front-hint" aria-hidden="true">details ↻</span>
             <div class="project-overlay">
               <div class="project-overlay-meta">
                 <p class="project-kicker">hero lab</p>
                 <span class="project-date">2025</span>
               </div>
-              <h2 class="project-title">Vibrotactile Feedback Wearable</h2>
+              <h2 class="project-title">Electromyography Guidance Band</h2>
             </div>
           </div>
           <div class="project-card-back">
             <div class="project-back-header">
               <span class="project-back-kicker">hero lab · 2025</span>
+              <div class="project-back-controls">
+                <button type="button" class="project-back-btn" data-flip-back>flip ↻</button>
+              </div>
             </div>
             <div class="project-back-body">
-              <h3 class="project-back-title">Vibrotactile Feedback Wearable</h3>
-              <p class="project-back-desc">Low-cost wearable band system providing directional haptic feedback for large motor skill learning. Built with custom PCB and sub-millisecond wireless communication.</p>
-              <p class="project-back-tags">Wearables, PCB Design, Haptics</p>
+              <h3 class="project-back-title">Electromyography Guidance Band</h3>
+              <p class="project-back-desc">A wrist-worn guidance band for bidirectional human-robot interaction. Featuring a compact four-layer printed circuit board and 3D-printed enclosure that combine a four-channel, 16-bit EMG amplifier and analog-to-digital converter (ADC), a 9-DOF IMU, and six independently driven vibrotactile actuators, with electrode leads that can be placed on muscles throughout the arm.</p>
+              <p class="project-back-tags">Electromyography, Wearables, PCB Design, Haptics</p>
             </div>
           </div>
         </div>
@@ -768,6 +473,7 @@
     </div>
   </footer>
 
+  <script src="gallery/gallery.js"></script>
   <script>
     (function() {
       const typingSpeed = 90;
@@ -808,201 +514,18 @@
         typeWriter();
       }
 
-      const activeCategories = new Set(['technical']);
-
-      function normalizeCategory(value) {
-        const normalized = String(value || '').trim().toLowerCase();
-        if (normalized === 'social' || normalized === 'blog' || normalized === 'social/blog') {
-          return 'social';
-        }
-        return 'technical';
-      }
-
-      function applyCategoryFilter() {
-        const projectsContainer = document.querySelector('#projects');
-        if (!projectsContainer) return;
-
-        projectsContainer.querySelectorAll('[data-category-toggle]').forEach((btn) => {
-          const category = normalizeCategory(btn.dataset.categoryToggle);
-          const isActive = activeCategories.has(category);
-          btn.classList.toggle('is-active', isActive);
-          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-        });
-
-        projectsContainer.querySelectorAll('.project-card').forEach((card) => {
-          const category = normalizeCategory(card.dataset.category);
-          const visible = activeCategories.has(category);
-          card.hidden = !visible;
-          if (!visible) {
-            card.classList.remove('is-flipped');
-            card.setAttribute('aria-expanded', 'false');
-          }
-        });
-      }
-
-      function initGalleryInteractions() {
-        const projectsContainer = document.querySelector('#projects');
-        if (!projectsContainer || projectsContainer.dataset.galleryInit === 'true') return;
-        projectsContainer.dataset.galleryInit = 'true';
-
-        // Click to toggle category filters or flip card
-        projectsContainer.addEventListener('click', (e) => {
-          const toggleBtn = e.target.closest('[data-category-toggle]');
-          if (toggleBtn) {
-            const category = normalizeCategory(toggleBtn.dataset.categoryToggle);
-            if (activeCategories.has(category)) {
-              if (activeCategories.size === 1) {
-                const other = category === 'technical' ? 'social' : 'technical';
-                activeCategories.clear();
-                activeCategories.add(other);
-              } else {
-                activeCategories.delete(category);
-              }
-            } else {
-              activeCategories.add(category);
-            }
-            applyCategoryFilter();
-            return;
-          }
-
-          const card = e.target.closest('.project-card');
-          if (!card) return;
-
-          // If clicking an outbound link, let it navigate (don't toggle flip)
-          if (e.target.closest('a.project-back-link')) {
-            return;
-          }
-
-          // Toggle flip
-          const isFlipped = card.classList.toggle('is-flipped');
-          card.setAttribute('aria-expanded', isFlipped ? 'true' : 'false');
-
-          // Unflip other cards so only one is open at a time
-          if (isFlipped) {
-            projectsContainer.querySelectorAll('.project-card.is-flipped').forEach((c) => {
-              if (c !== card) {
-                c.classList.remove('is-flipped');
-                c.setAttribute('aria-expanded', 'false');
-              }
-            });
-          }
-        });
-
-        // Keyboard support (Enter / Space)
-        projectsContainer.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            const card = e.target.closest('.project-card');
-            if (card && e.target === card) {
-              e.preventDefault();
-              const isFlipped = card.classList.toggle('is-flipped');
-              card.setAttribute('aria-expanded', isFlipped ? 'true' : 'false');
-              if (isFlipped) {
-                projectsContainer.querySelectorAll('.project-card.is-flipped').forEach((c) => {
-                  if (c !== card) {
-                    c.classList.remove('is-flipped');
-                    c.setAttribute('aria-expanded', 'false');
-                  }
-                });
-              }
-            }
-          }
-        });
-
-        // Click outside closes any flipped card
-        document.addEventListener('click', (e) => {
-          if (!e.target.closest('.project-card')) {
-            projectsContainer.querySelectorAll('.project-card.is-flipped').forEach((c) => {
-              c.classList.remove('is-flipped');
-              c.setAttribute('aria-expanded', 'false');
-            });
-          }
-        });
-      }
-
-      async function loadGalleryProjects() {
-        const container = document.querySelector('#projects .projects-grid');
-        if (!container) return;
-        try {
-          const res = await fetch('gallery/projects.json?v=' + Date.now());
-          if (!res.ok) return;
-          const projects = await res.json();
-          if (!Array.isArray(projects) || !projects.length) return;
-
-          const seen = new Set();
-          const uniqueProjects = projects.filter((p) => {
-            const key = p && (p.id || p.mediaSrc);
-            if (!key || seen.has(key)) return false;
-            seen.add(key);
-            return true;
-          });
-
-          const htmlArticles = uniqueProjects.map((p, idx) => {
-            const isVideo = p.mediaType === 'video' || /\.(mp4|webm|mov)$/i.test(p.mediaSrc || '');
-            const title = (p.title || '').trim();
-            const kicker = (p.kicker || '').trim();
-            const date = (p.date || '').trim();
-            const kickerDate = kicker && date ? `${kicker} · ${date}` : (kicker || date);
-            const desc = (p.description || '').trim();
-            const link = (p.link || '').trim();
-            const tags = Array.isArray(p.tags) ? p.tags.filter(Boolean) : [];
-            const category = normalizeCategory(p.category);
-
-            const mediaHtml = isVideo
-              ? `        <video class="project-img" autoplay loop muted playsinline preload="metadata"${p.posterSrc ? ` poster="${p.posterSrc}"` : ''}>
-          <source src="${p.mediaSrc}" type="video/mp4" />
-          <img src="${p.posterSrc || p.mediaSrc}" alt="${title || 'Project video'}" class="project-img" loading="lazy" decoding="async" />
-        </video>`
-              : `        <img src="${p.mediaSrc}" alt="${title || 'Project image'}" class="project-img" ${idx < 3 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.closest('.project-card')?.remove()" />`;
-
-            const overlayMetaHtml = (kicker || date)
-              ? `<div class="project-overlay-meta">${kicker ? `<p class="project-kicker">${kicker}</p>` : ''}${date ? `<span class="project-date">${date}</span>` : ''}</div>\n          `
-              : '';
-
-            const frontOverlayHtml = (kicker || date || title)
-              ? `\n        <div class="project-overlay">\n          ${overlayMetaHtml}${title ? `<h2 class="project-title">${title}</h2>` : ''}\n        </div>`
-              : '';
-
-            const linkHtml = link
-              ? `\n          <a href="${link}" target="_blank" rel="noopener noreferrer" class="project-back-link" onclick="event.stopPropagation()">→ view project ↗</a>`
-              : '';
-
-            const tagsHtml = tags.length
-              ? `\n          <p class="project-back-tags">${tags.join(', ')}</p>`
-              : '';
-
-            return `      <article class="project-card" data-category="${category}" tabindex="0" role="button" aria-expanded="false" aria-label="Click to flip ${title || 'project'}">
-        <div class="project-card-inner">
-          <div class="project-card-front">
-${mediaHtml}${frontOverlayHtml}
-          </div>
-          <div class="project-card-back">
-            <div class="project-back-header">
-              <span class="project-back-kicker">${kickerDate || 'FIELD NOTE'}</span>
-            </div>
-            <div class="project-back-body">
-              <h3 class="project-back-title">${title || 'Project'}</h3>
-              <p class="project-back-desc">${desc || 'No entry details recorded yet.'}</p>${linkHtml}${tagsHtml}
-            </div>
-          </div>
-        </div>
-      </article>`;
-          }).join('\n\n');
-
-          container.innerHTML = htmlArticles;
-        } catch {
-          // Fall back to pre-rendered HTML cards inside index.html
-        } finally {
-          applyCategoryFilter();
-          initGalleryInteractions();
-        }
-      }
-
       window.addEventListener('DOMContentLoaded', () => {
         startTypewriter('heroGreeting', "Hi, I'm Connor McKelvey");
         startTypewriter('footerGreeting', "Thanks for getting to know me!");
-        applyCategoryFilter();
-        initGalleryInteractions();
-        void loadGalleryProjects();
+
+        if (window.PortfolioGallery) {
+          const gallery = window.PortfolioGallery.mountPortfolioGallery({
+            containerSelector: '#projects',
+            jsonUrl: 'gallery/projects.json',
+            defaultCategory: 'technical'
+          });
+          if (gallery) void gallery.load();
+        }
       });
     })();
   </script>
