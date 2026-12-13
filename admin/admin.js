@@ -57,7 +57,7 @@
   const exportHtmlBtn = document.querySelector('[data-export-html]');
   const publishBtn = document.querySelector('[data-publish]');
   const toggleOverlayBtn = document.querySelector('[data-toggle-overlay]');
-  const toggleFlipBtn = document.querySelector('[data-toggle-flip]');
+  const expandPreviewBtn = document.querySelector('[data-expand-preview]');
 
   const searchInput = document.querySelector('[data-search]');
   const listRoot = document.querySelector('[data-content-list]');
@@ -563,7 +563,6 @@
     mediaFilter: 'all',
     categoryFilter: 'all',
     previewHover: true,
-    previewFlipped: false,
     mobileView: 'library'
   });
 
@@ -599,7 +598,6 @@
         mediaFilter: parsed.mediaFilter || 'all',
         categoryFilter: parsed.categoryFilter || 'all',
         previewHover: parsed.previewHover !== false,
-        previewFlipped: Boolean(parsed.previewFlipped),
         mobileView: parsed.mobileView || 'library'
       };
     } catch {
@@ -1645,7 +1643,7 @@
 
     const note = document.createElement('div');
     note.className = 'admin-note';
-    note.textContent = 'Smart display: entries with a description or tags flip to reveal the journal card; photo-only entries stay clean and open the full lightbox on click without placeholder text. Any Link appears directly in the top-right corner.';
+    note.textContent = 'All text fields are optional. Clicking any tile expands into the larger photo viewer; any Link appears both on the tile corner and as a button inside the expanded view.';
 
     const uploadPanel = document.createElement('div');
     uploadPanel.className = 'admin-section';
@@ -1810,33 +1808,33 @@
       empty.textContent = 'Preview will appear here.';
       previewCard.replaceChildren(empty);
       if (previewModeEl) previewModeEl.textContent = '';
-      if (toggleFlipBtn) toggleFlipBtn.disabled = true;
+      if (expandPreviewBtn) expandPreviewBtn.disabled = true;
       return;
     }
 
     const caps = Gallery.getProjectCapabilities
       ? Gallery.getProjectCapabilities(project)
-      : { isFlippable: Boolean(project.description || project.tags?.length), hasLink: Boolean(project.link) };
+      : { hasFrontMeta: Boolean(project.title || project.kicker || project.date), hasDetails: Boolean(project.description || project.tags?.length), hasLink: Boolean(project.link) };
 
-    if (!caps.isFlippable && state.previewFlipped) {
-      state.previewFlipped = false;
-    }
-
-    if (toggleFlipBtn) {
-      toggleFlipBtn.disabled = !caps.isFlippable;
-      toggleFlipBtn.title = caps.isFlippable
-        ? 'Flip preview card between front and back journal entry'
-        : 'Photo-only entries open the lightbox on click instead of flipping to an empty back face';
+    if (expandPreviewBtn) {
+      expandPreviewBtn.disabled = false;
     }
 
     if (previewModeEl) {
-      const modeText = caps.isFlippable ? 'Journal Flip Card' : 'Photo Lightbox';
-      const linkSuffix = caps.hasLink ? ' · Direct Link Pill' : '';
+      const parts = [];
+      if (caps.hasDetails || caps.hasFrontMeta) {
+        parts.push('Photo + Info');
+      } else {
+        parts.push('Photo Only');
+      }
+      if (caps.hasLink) {
+        parts.push('Link Button');
+      }
       previewModeEl.replaceChildren();
       const label = document.createElement('span');
-      label.textContent = 'Output Mode: ';
+      label.textContent = 'Expanded View: ';
       const strong = document.createElement('strong');
-      strong.textContent = `${modeText}${linkSuffix}`;
+      strong.textContent = parts.join(' · ');
       previewModeEl.append(label, strong);
     }
 
@@ -1844,20 +1842,7 @@
       resolveAssetPath: previewAssetPath,
       isPreview: true,
       previewHover: state.previewHover,
-      previewFlipped: state.previewFlipped,
-      onSurfaceClick: (_e, clickedProject, clickedCard, itemCaps) => {
-        if (!itemCaps.isFlippable) {
-          if (Gallery.openLightbox) {
-            Gallery.openLightbox([clickedProject], 0, previewAssetPath);
-          }
-          return;
-        }
-        state.previewFlipped = !state.previewFlipped;
-        clickedCard.classList.toggle('is-flipped', state.previewFlipped);
-        const surface = clickedCard.querySelector('.project-card-surface');
-        if (surface) surface.setAttribute('aria-expanded', state.previewFlipped ? 'true' : 'false');
-      },
-      onExpandClick: (clickedProject) => {
+      onSurfaceClick: (_e, clickedProject) => {
         if (Gallery.openLightbox) {
           Gallery.openLightbox([clickedProject], 0, previewAssetPath);
         }
@@ -2167,10 +2152,11 @@
     renderPreview();
   });
 
-  toggleFlipBtn?.addEventListener('click', () => {
-    state.previewFlipped = !state.previewFlipped;
-    persistState();
-    renderPreview();
+  expandPreviewBtn?.addEventListener('click', () => {
+    const project = getCurrentProject();
+    if (project && Gallery.openLightbox) {
+      Gallery.openLightbox([Gallery.normalizeProject ? Gallery.normalizeProject(project) : project], 0, previewAssetPath);
+    }
   });
 
   syncDismissBtn?.addEventListener('click', hideSyncBanner);

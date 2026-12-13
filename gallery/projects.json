@@ -58,6 +58,25 @@
     ]
   },
   {
+    "id": "git-commits-betta-aquarium",
+    "title": "Git Commits Betta Aquarium",
+    "kicker": "open source",
+    "date": "2026",
+    "description": "A living, procedural pixel-art Betta aquarium written in C and Python that updates automatically via GitHub Actions—each repository grows its own fish shaped by commit history, stars, and programming languages.",
+    "link": "https://github.com/connormmckelvey/git-commits-betta-aquarium",
+    "linkLabel": "GitHub",
+    "category": "technical",
+    "mediaType": "image",
+    "mediaSrc": "https://raw.githubusercontent.com/connormmckelvey/git-commits-betta-aquarium/main/assets/aquarium.gif",
+    "posterSrc": "",
+    "tags": [
+      "C",
+      "Python",
+      "Procedural Graphics",
+      "GitHub Actions"
+    ]
+  },
+  {
     "id": "emg-r2-board",
     "title": "",
     "kicker": "",

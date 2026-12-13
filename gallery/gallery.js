@@ -74,13 +74,11 @@
     const hasDetails = Boolean(p.description || p.tags.length);
     const hasLink = Boolean(p.link);
     const hasAnyInfo = hasFrontMeta || hasDetails || hasLink;
-    const isFlippable = hasDetails;
     return {
       hasFrontMeta,
       hasDetails,
       hasLink,
-      hasAnyInfo,
-      isFlippable
+      hasAnyInfo
     };
   };
 
@@ -137,9 +135,7 @@
       removeOnError = false,
       isPreview = false,
       previewHover = false,
-      previewFlipped = false,
-      onSurfaceClick = null,
-      onExpandClick = null
+      onSurfaceClick = null
     } = options;
 
     const p = normalizeProject(rawProject);
@@ -148,45 +144,23 @@
     const card = document.createElement('article');
     card.className = 'project-card';
     if (isPreview) card.classList.add('admin-preview-card');
-    if (caps.isFlippable) card.classList.add('is-flippable');
     if (isPreview && previewHover) card.classList.add('is-hovered');
-    if (caps.isFlippable && previewFlipped) card.classList.add('is-flipped');
 
     card.dataset.category = p.category;
     if (p.id) card.dataset.projectId = p.id;
-    card.dataset.cardMode = caps.isFlippable ? 'flip' : 'lightbox';
+    card.dataset.cardMode = 'lightbox';
 
-    const inner = document.createElement('div');
-    inner.className = 'project-card-inner';
+    card.append(createMediaElement(p, { resolveAssetPath, eager, removeOnError }));
 
-    // FRONT FACE
-    const front = document.createElement('div');
-    front.className = 'project-card-front';
-    front.append(createMediaElement(p, { resolveAssetPath, eager, removeOnError }));
-
-    // Full-card trigger button (kept separate from <a> link so interactive elements never nest)
+    // Full-tile click button (kept separate from <a> link so interactive elements never nest)
     const surfaceBtn = document.createElement('button');
     surfaceBtn.type = 'button';
     surfaceBtn.className = 'project-card-surface';
-    const labelTarget = p.title || 'photo';
-    surfaceBtn.setAttribute(
-      'aria-label',
-      caps.isFlippable ? `View details for ${labelTarget}` : `Open ${labelTarget} in lightbox`
-    );
-    if (caps.isFlippable) {
-      surfaceBtn.setAttribute('aria-expanded', previewFlipped ? 'true' : 'false');
-    }
+    surfaceBtn.setAttribute('aria-label', `Expand ${p.title || 'photo'}`);
     if (typeof onSurfaceClick === 'function') {
       surfaceBtn.addEventListener('click', (e) => onSurfaceClick(e, p, card, caps));
     }
-    front.append(surfaceBtn);
-
-    // Subtle affordance badge
-    const hint = document.createElement('span');
-    hint.className = 'project-front-hint';
-    hint.setAttribute('aria-hidden', 'true');
-    hint.textContent = caps.isFlippable ? 'details ↻' : 'expand ⤢';
-    front.append(hint);
+    card.append(surfaceBtn);
 
     // Direct outbound link pill on the front face
     if (caps.hasLink) {
@@ -198,7 +172,7 @@
       const label = p.linkLabel || 'view';
       frontLink.textContent = `${label} ↗`;
       frontLink.setAttribute('aria-label', `${label}${p.title ? ` (${p.title})` : ''} — opens in new tab`);
-      front.append(frontLink);
+      card.append(frontLink);
     }
 
     // Front slide-up overlay (only when kicker, date, or title exist)
@@ -234,98 +208,9 @@
         overlay.append(titleEl);
       }
 
-      front.append(overlay);
+      card.append(overlay);
     }
 
-    inner.append(front);
-
-    // BACK FACE (only built when entry has real details, never placeholder filler)
-    if (caps.isFlippable) {
-      const back = document.createElement('div');
-      back.className = 'project-card-back';
-
-      const backHeader = document.createElement('div');
-      backHeader.className = 'project-back-header';
-
-      const kickerDate = p.kicker && p.date ? `${p.kicker} · ${p.date}` : (p.kicker || p.date);
-      if (kickerDate) {
-        const backKicker = document.createElement('span');
-        backKicker.className = 'project-back-kicker';
-        backKicker.textContent = kickerDate;
-        backHeader.append(backKicker);
-      }
-
-      const controls = document.createElement('div');
-      controls.className = 'project-back-controls';
-
-      const expandBtn = document.createElement('button');
-      expandBtn.type = 'button';
-      expandBtn.className = 'project-back-btn';
-      expandBtn.textContent = 'photo ⤢';
-      expandBtn.title = 'View full photo';
-      if (typeof onExpandClick === 'function') {
-        expandBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          onExpandClick(p, card);
-        });
-      }
-      controls.append(expandBtn);
-
-      const closeBackBtn = document.createElement('button');
-      closeBackBtn.type = 'button';
-      closeBackBtn.className = 'project-back-btn';
-      closeBackBtn.textContent = 'flip ↻';
-      closeBackBtn.title = 'Flip back to photo';
-      closeBackBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (typeof onSurfaceClick === 'function') {
-          onSurfaceClick(e, p, card, caps);
-        }
-      });
-      controls.append(closeBackBtn);
-
-      backHeader.append(controls);
-
-      const backBody = document.createElement('div');
-      backBody.className = 'project-back-body';
-
-      if (p.title) {
-        const backTitle = document.createElement('h3');
-        backTitle.className = 'project-back-title';
-        backTitle.textContent = p.title;
-        backBody.append(backTitle);
-      }
-
-      if (p.description) {
-        const backDesc = document.createElement('p');
-        backDesc.className = 'project-back-desc';
-        backDesc.textContent = p.description;
-        backBody.append(backDesc);
-      }
-
-      if (caps.hasLink) {
-        const backLink = document.createElement('a');
-        backLink.href = p.link;
-        backLink.target = '_blank';
-        backLink.rel = 'noopener noreferrer';
-        backLink.className = 'project-back-link';
-        backLink.textContent = `${p.linkLabel || 'view project'} ↗`;
-        backLink.addEventListener('click', (e) => e.stopPropagation());
-        backBody.append(backLink);
-      }
-
-      if (p.tags.length) {
-        const backTags = document.createElement('p');
-        backTags.className = 'project-back-tags';
-        backTags.textContent = p.tags.join(', ');
-        backBody.append(backTags);
-      }
-
-      back.append(backHeader, backBody);
-      inner.append(back);
-    }
-
-    card.append(inner);
     return card;
   };
 
@@ -349,7 +234,6 @@
     root.innerHTML = `
       <div class="gallery-lightbox-dialog" role="dialog" aria-modal="true" aria-label="Gallery media viewer">
         <div class="gallery-lightbox-topbar">
-          <span class="gallery-lightbox-counter" data-lb-counter></span>
           <div class="gallery-lightbox-nav">
             <button type="button" class="gallery-lightbox-btn" data-lb-prev aria-label="Previous item">← prev</button>
             <button type="button" class="gallery-lightbox-btn" data-lb-next aria-label="Next item">next →</button>
@@ -358,12 +242,12 @@
         </div>
         <div class="gallery-lightbox-stage" data-lb-stage></div>
         <div class="gallery-lightbox-info" data-lb-info hidden>
-          <div class="gallery-lightbox-info-head">
+          <div class="gallery-lightbox-info-head" data-lb-head>
             <h3 class="gallery-lightbox-title" data-lb-title></h3>
             <span class="gallery-lightbox-kicker" data-lb-kicker></span>
           </div>
           <p class="gallery-lightbox-desc" data-lb-desc></p>
-          <div class="gallery-lightbox-foot">
+          <div class="gallery-lightbox-foot" data-lb-foot>
             <span class="gallery-lightbox-tags" data-lb-tags></span>
             <a class="gallery-lightbox-link" data-lb-link target="_blank" rel="noopener noreferrer"></a>
           </div>
@@ -377,12 +261,13 @@
       root,
       stage: root.querySelector('[data-lb-stage]'),
       info: root.querySelector('[data-lb-info]'),
+      head: root.querySelector('[data-lb-head]'),
       title: root.querySelector('[data-lb-title]'),
       kicker: root.querySelector('[data-lb-kicker]'),
       desc: root.querySelector('[data-lb-desc]'),
+      foot: root.querySelector('[data-lb-foot]'),
       tags: root.querySelector('[data-lb-tags]'),
       link: root.querySelector('[data-lb-link]'),
-      counter: root.querySelector('[data-lb-counter]'),
       prevBtn: root.querySelector('[data-lb-prev]'),
       nextBtn: root.querySelector('[data-lb-next]'),
       closeBtn: root.querySelector('[data-lb-close]'),
@@ -395,7 +280,6 @@
       const item = state.items[state.index];
       if (!item) return;
 
-      state.counter.textContent = state.items.length > 1 ? `${state.index + 1} / ${state.items.length}` : 'Gallery View';
       state.prevBtn.disabled = state.items.length <= 1;
       state.nextBtn.disabled = state.items.length <= 1;
 
@@ -431,23 +315,29 @@
         state.info.hidden = true;
       } else {
         state.info.hidden = false;
+        const kickerDate = [item.kicker, item.date].filter(Boolean).join(' · ');
         state.title.textContent = item.title || '';
         state.title.hidden = !item.title;
-        const kickerDate = [item.kicker, item.date].filter(Boolean).join(' · ');
         state.kicker.textContent = kickerDate;
         state.kicker.hidden = !kickerDate;
+        state.head.hidden = !item.title && !kickerDate;
+
         state.desc.textContent = item.description || '';
         state.desc.hidden = !item.description;
+
         state.tags.textContent = item.tags.length ? item.tags.join(' · ') : '';
         state.tags.hidden = !item.tags.length;
+
         if (item.link) {
           state.link.href = item.link;
-          state.link.textContent = `${item.linkLabel || 'view project'} ↗`;
+          state.link.textContent = `${item.linkLabel || 'visit project'} ↗`;
           state.link.hidden = false;
         } else {
           state.link.removeAttribute('href');
           state.link.hidden = true;
         }
+
+        state.foot.hidden = !item.tags.length && !item.link;
       }
     };
 
@@ -496,6 +386,27 @@
     lb.open(items, index, resolveAssetPath);
   };
 
+  const extractProjectFromCard = (card) => {
+    const img = card.querySelector('img.project-img');
+    const video = card.querySelector('video.project-img');
+    const source = video?.querySelector('source');
+    const linkEl = card.querySelector('.project-front-link');
+    return normalizeProject({
+      id: card.dataset.projectId || '',
+      title: card.querySelector('.project-title')?.textContent || img?.alt || '',
+      kicker: card.querySelector('.project-kicker')?.textContent || '',
+      date: card.querySelector('.project-date')?.textContent || '',
+      description: card.dataset.description || '',
+      link: linkEl?.getAttribute('href') || card.dataset.link || '',
+      linkLabel: card.dataset.linkLabel || '',
+      category: card.dataset.category || 'technical',
+      mediaType: video ? 'video' : 'image',
+      mediaSrc: source?.getAttribute('src') || img?.getAttribute('src') || '',
+      posterSrc: video?.getAttribute('poster') || '',
+      tags: card.dataset.tags || ''
+    });
+  };
+
   const mountPortfolioGallery = ({
     containerSelector = '#projects',
     jsonUrl = 'gallery/projects.json',
@@ -511,42 +422,9 @@
     let activeCategory = defaultCategory;
     let currentProjects = [];
 
-    const setCardFlipped = (card, flipped) => {
-      card.classList.toggle('is-flipped', flipped);
-      const surface = card.querySelector('.project-card-surface');
-      if (surface) surface.setAttribute('aria-expanded', flipped ? 'true' : 'false');
-    };
-
-    const unflipAll = (exceptCard = null) => {
-      grid.querySelectorAll('.project-card.is-flipped').forEach((card) => {
-        if (card !== exceptCard) setCardFlipped(card, false);
-      });
-    };
-
     const getVisibleProjects = () => {
       if (activeCategory === 'all') return currentProjects;
       return currentProjects.filter((p) => p.category === activeCategory);
-    };
-
-    const updateFilterCounts = () => {
-      const counts = {
-        all: currentProjects.length,
-        technical: currentProjects.filter((p) => p.category === 'technical').length,
-        social: currentProjects.filter((p) => p.category === 'social').length
-      };
-      container.querySelectorAll('[data-category-toggle]').forEach((btn) => {
-        const cat = String(btn.dataset.categoryToggle || 'technical').trim().toLowerCase();
-        const normalized = cat === 'all' ? 'all' : normalizeCategory(cat);
-        let badge = btn.querySelector('.btn-gallery-count');
-        if (!badge && currentProjects.length) {
-          badge = document.createElement('span');
-          badge.className = 'btn-gallery-count';
-          btn.append(badge);
-        }
-        if (badge) {
-          badge.textContent = `(${counts[normalized] ?? 0})`;
-        }
-      });
     };
 
     const applyCategoryFilter = () => {
@@ -563,11 +441,7 @@
         const cardCategory = normalizeCategory(card.dataset.category);
         const visible = activeCategory === 'all' || cardCategory === activeCategory;
         card.hidden = !visible;
-        if (visible) {
-          visibleCount += 1;
-        } else {
-          setCardFlipped(card, false);
-        }
+        if (visible) visibleCount += 1;
       });
 
       let emptyEl = grid.querySelector('.gallery-empty-state');
@@ -593,18 +467,7 @@
           resolveAssetPath,
           eager: idx < 3,
           removeOnError: true,
-          onSurfaceClick: (_e, clickedProject, clickedCard, caps) => {
-            if (!caps.isFlippable) {
-              const visibleItems = getVisibleProjects();
-              const lbIdx = visibleItems.findIndex((item) => item.id === clickedProject.id);
-              openLightbox(visibleItems, lbIdx >= 0 ? lbIdx : 0, resolveAssetPath);
-              return;
-            }
-            const nextFlipped = !clickedCard.classList.contains('is-flipped');
-            setCardFlipped(clickedCard, nextFlipped);
-            if (nextFlipped) unflipAll(clickedCard);
-          },
-          onExpandClick: (clickedProject) => {
+          onSurfaceClick: (_e, clickedProject) => {
             const visibleItems = getVisibleProjects();
             const lbIdx = visibleItems.findIndex((item) => item.id === clickedProject.id);
             openLightbox(visibleItems, lbIdx >= 0 ? lbIdx : 0, resolveAssetPath);
@@ -615,11 +478,10 @@
       });
 
       grid.replaceChildren(fragment);
-      updateFilterCounts();
       applyCategoryFilter();
     };
 
-    // Wire category toggles & fallback static card clicks
+    // Wire category toggles & static fallback card expansion
     if (container.dataset.galleryInit !== 'true') {
       container.dataset.galleryInit = 'true';
 
@@ -632,21 +494,13 @@
           return;
         }
 
-        // Static fallback card handler (before projects.json loads or in offline file:// mode)
         const card = e.target.closest('.project-card');
         if (!card || card.dataset.managed === 'true') return;
-        if (e.target.closest('.project-card-surface') || e.target.closest('[data-flip-back]')) {
-          if (card.classList.contains('is-flippable')) {
-            const nextFlipped = !card.classList.contains('is-flipped');
-            setCardFlipped(card, nextFlipped);
-            if (nextFlipped) unflipAll(card);
-          }
-        }
-      });
-
-      document.addEventListener('click', (e) => {
-        if (!e.target.closest('.project-card')) {
-          unflipAll();
+        if (e.target.closest('.project-card-surface')) {
+          const visibleCards = Array.from(grid.querySelectorAll('.project-card')).filter((c) => !c.hidden);
+          const visibleItems = visibleCards.map(extractProjectFromCard);
+          const idx = visibleCards.indexOf(card);
+          openLightbox(visibleItems, idx >= 0 ? idx : 0, resolveAssetPath);
         }
       });
     }
