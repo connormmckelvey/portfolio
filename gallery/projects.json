@@ -283,5 +283,19 @@
       "PCB Design",
       "Power Electronics"
     ]
+  },
+  {
+    "id": "ieee-hiro-project",
+    "title": "Swarm Crab Robots",
+    "kicker": "IEEE x Takamori Robotics",
+    "date": "2026",
+    "description": "Founded a swarm robotics team at the IEEE student branch in collaboration with Takamori Robotics. I am currently having fun building a bunch of these 3D printed crabs that can communicate with each other to make informed decisions. The larger crab on the right is the “leader” and has more powerful computing and computer vision.",
+    "link": "",
+    "linkLabel": "",
+    "category": "technical",
+    "mediaType": "image",
+    "mediaSrc": "gallery/project-1797307445611/project-1797307445611-media-1797307484485.jpg",
+    "posterSrc": "",
+    "tags": []
   }
 ]
