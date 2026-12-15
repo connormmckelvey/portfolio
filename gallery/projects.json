@@ -1,38 +1,5 @@
 [
   {
-    "id": "haplink",
-    "title": "Haplink Arduino Library",
-    "kicker": "Hero lab",
-    "date": "2026",
-    "description": "An open source communication protocol for low latency haptic devices published on the Arduino Library. It features a fixed packet structure that makes it easy to control firmware variables from a host device. The video demo is showing a Longhorn Hapkit being used a a steering wheel for a racing game. The user receives haptic feedback based off how hard they are turning, if they are driving off the road, or if the car runs into a fence.",
-    "link": "HTTPS://github.com/connormmckelvey/haplink",
-    "linkLabel": "GitHub",
-    "category": "technical",
-    "mediaType": "video",
-    "mediaSrc": "gallery/project-1797309403351/project-1797309403351-media-1797309524339.mov",
-    "posterSrc": "",
-    "tags": []
-  },
-  {
-    "id": "cv-surface-detection",
-    "title": "Computer Vision Surface Detection",
-    "kicker": "Hero lab",
-    "date": "2026",
-    "description": "A short video showing surface generation from point cloud data given a seed pixel, it was later expanded to include spill detection.",
-    "link": "",
-    "linkLabel": "",
-    "category": "technical",
-    "mediaType": "video",
-    "mediaSrc": "gallery/project-1797308916358/project-1797308916358-media-1797309218699.mov",
-    "posterSrc": "",
-    "tags": [
-      "Zed 2i",
-      "depth camera",
-      "computer vision",
-      "point cloud"
-    ]
-  },
-  {
     "id": "hookem-with-cleaning-arm",
     "title": "Autonomous Operating Room Cleaning",
     "kicker": "hero lab",
@@ -190,10 +157,10 @@
   },
   {
     "id": "tactus-better",
-    "title": "Electromyography Guidance Band",
+    "title": "Guidance Band",
     "kicker": "hero lab",
     "date": "2025",
-    "description": "A wrist-worn guidance band for bidirectional human-robot interaction. Featuring a compact four-layer printed circuit board and 3D-printed enclosure that combine a four-channel, 16-bit EMG amplifier and analog-to-digital converter (ADC), a 9-DOF IMU, and six independently driven vibrotactile actuators, with electrode leads that can be placed on muscles throughout the arm.",
+    "description": "",
     "link": "",
     "linkLabel": "",
     "category": "technical",
@@ -201,25 +168,10 @@
     "mediaSrc": "images/gallery/img_2468/img_2468-media-1791594434766.jpg",
     "posterSrc": "",
     "tags": [
-      "Electromyography",
       "Wearables",
       "PCB Design",
       "Haptics"
     ]
-  },
-  {
-    "id": "emg-r2-board",
-    "title": "",
-    "kicker": "",
-    "date": "",
-    "description": "",
-    "link": "",
-    "linkLabel": "",
-    "category": "technical",
-    "mediaType": "image",
-    "mediaSrc": "images/gallery/img_2519/img_2519-media-1791594420891.jpg",
-    "posterSrc": "",
-    "tags": []
   },
   {
     "id": "robo-rumble",
