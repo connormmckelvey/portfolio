@@ -297,5 +297,19 @@
     "mediaSrc": "gallery/project-1797307445611/project-1797307445611-media-1797307484485.jpg",
     "posterSrc": "",
     "tags": []
+  },
+  {
+    "id": "316-fpga",
+    "title": "Stopwatch Implemented on FPGA",
+    "kicker": "ECE 316 Digital Logic Design",
+    "date": "2026",
+    "description": "Here is the final project of my Digital Logic Design class, a stopwatch and timer implemented in a Baseys FPGA board in verilog!",
+    "link": "",
+    "linkLabel": "",
+    "category": "technical",
+    "mediaType": "video",
+    "mediaSrc": "gallery/project-1797307772050/project-1797307772050-media-1797308006365.mov",
+    "posterSrc": "",
+    "tags": []
   }
 ]
