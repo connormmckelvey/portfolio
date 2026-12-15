@@ -1,5 +1,24 @@
 [
   {
+    "id": "cv-surface-detection",
+    "title": "Computer Vision Surface Detection",
+    "kicker": "Hero lab",
+    "date": "2026",
+    "description": "A short video showing surface generation from point cloud data given a seed pixel, it was later expanded to include spill detection.",
+    "link": "",
+    "linkLabel": "",
+    "category": "technical",
+    "mediaType": "video",
+    "mediaSrc": "gallery/project-1797308916358/project-1797308916358-media-1797309218699.mov",
+    "posterSrc": "",
+    "tags": [
+      "Zed 2i",
+      "depth camera",
+      "computer vision",
+      "point cloud"
+    ]
+  },
+  {
     "id": "hookem-with-cleaning-arm",
     "title": "Autonomous Operating Room Cleaning",
     "kicker": "hero lab",
