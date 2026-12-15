@@ -1,17 +1,22 @@
 [
   {
-    "id": "haplink",
-    "title": "Haplink Arduino Library",
-    "kicker": "Hero lab",
-    "date": "2026",
-    "description": "An open source communication protocol for low latency haptic devices published on the Arduino Library. It features a fixed packet structure that makes it easy to control firmware variables from a host device. The video demo is showing a Longhorn Hapkit being used a a steering wheel for a racing game. The user receives haptic feedback based off how hard they are turning, if they are driving off the road, or if the car runs into a fence.",
-    "link": "HTTPS://github.com/connormmckelvey/haplink",
+    "id": "hookem-with-cleaning-arm",
+    "title": "Autonomous Operating Room Cleaning",
+    "kicker": "hero lab",
+    "date": "2025",
+    "description": "Autonomous operating room cleaning robotic arm developed at HERO Lab, Texas Robotics, designed for sterile environments and medical tool sanitation.",
+    "link": "https://github.com/connormmckelvey/surgical-cleaning-robot",
     "linkLabel": "GitHub",
     "category": "technical",
-    "mediaType": "video",
-    "mediaSrc": "gallery/project-1797309403351/project-1797309403351-media-1797309524339.mov",
+    "mediaType": "image",
+    "mediaSrc": "gallery/img_2575/img_2575-media-1793313698213.jpg",
     "posterSrc": "",
-    "tags": []
+    "tags": [
+      "Screw axis motion planning",
+      "imitation learning",
+      "ROS 2",
+      "computer vision"
+    ]
   },
   {
     "id": "cv-surface-detection",
@@ -30,25 +35,6 @@
       "depth camera",
       "computer vision",
       "point cloud"
-    ]
-  },
-  {
-    "id": "hookem-with-cleaning-arm",
-    "title": "Autonomous Operating Room Cleaning",
-    "kicker": "hero lab",
-    "date": "2025",
-    "description": "Autonomous operating room cleaning robotic arm developed at HERO Lab, Texas Robotics, designed for sterile environments and medical tool sanitation.",
-    "link": "https://github.com/connormmckelvey/surgical-cleaning-robot",
-    "linkLabel": "GitHub",
-    "category": "technical",
-    "mediaType": "image",
-    "mediaSrc": "gallery/img_2575/img_2575-media-1793313698213.jpg",
-    "posterSrc": "",
-    "tags": [
-      "Screw axis motion planning",
-      "imitation learning",
-      "ROS 2",
-      "computer vision"
     ]
   },
   {
@@ -109,6 +95,48 @@
     ]
   },
   {
+    "id": "316-fpga",
+    "title": "Stopwatch Implemented on FPGA",
+    "kicker": "ECE 316 Digital Logic Design",
+    "date": "2026",
+    "description": "Here is the final project of my Digital Logic Design class, a stopwatch and timer implemented in a Baseys FPGA board in verilog!",
+    "link": "",
+    "linkLabel": "",
+    "category": "technical",
+    "mediaType": "video",
+    "mediaSrc": "gallery/project-1797307772050/project-1797307772050-media-1797308006365.mov",
+    "posterSrc": "",
+    "tags": []
+  },
+  {
+    "id": "ieee-hiro-project",
+    "title": "Swarm Crab Robots",
+    "kicker": "IEEE x Takamori Robotics",
+    "date": "2026",
+    "description": "Founded a swarm robotics team at the IEEE student branch in collaboration with Takamori Robotics. I am currently having fun building a bunch of these 3D printed crabs that can communicate with each other to make informed decisions. The larger crab on the right is the “leader” and has more powerful computing and computer vision.",
+    "link": "",
+    "linkLabel": "",
+    "category": "technical",
+    "mediaType": "image",
+    "mediaSrc": "gallery/project-1797307445611/project-1797307445611-media-1797307484485.jpg",
+    "posterSrc": "",
+    "tags": []
+  },
+  {
+    "id": "haplink",
+    "title": "Haplink Arduino Library",
+    "kicker": "Hero lab",
+    "date": "2026",
+    "description": "An open source communication protocol for low latency haptic devices published on the Arduino Library. It features a fixed packet structure that makes it easy to control firmware variables from a host device. The video demo is showing a Longhorn Hapkit being used a a steering wheel for a racing game. The user receives haptic feedback based off how hard they are turning, if they are driving off the road, or if the car runs into a fence.",
+    "link": "HTTPS://github.com/connormmckelvey/haplink",
+    "linkLabel": "GitHub",
+    "category": "technical",
+    "mediaType": "video",
+    "mediaSrc": "gallery/project-1797309403351/project-1797309403351-media-1797309524339.mov",
+    "posterSrc": "",
+    "tags": []
+  },
+  {
     "id": "roboticshonors-bday",
     "title": "Robotics Honors Friends",
     "kicker": "texas robotics",
@@ -161,65 +189,22 @@
     ]
   },
   {
-    "id": "316-fpga",
-    "title": "Stopwatch Implemented on FPGA",
-    "kicker": "ECE 316 Digital Logic Design",
-    "date": "2026",
-    "description": "Here is the final project of my Digital Logic Design class, a stopwatch and timer implemented in a Baseys FPGA board in verilog!",
-    "link": "",
-    "linkLabel": "",
-    "category": "technical",
-    "mediaType": "video",
-    "mediaSrc": "gallery/project-1797307772050/project-1797307772050-media-1797308006365.mov",
-    "posterSrc": "",
-    "tags": []
-  },
-  {
-    "id": "ieee-hiro-project",
-    "title": "Swarm Crab Robots",
-    "kicker": "IEEE x Takamori Robotics",
-    "date": "2026",
-    "description": "Founded a swarm robotics team at the IEEE student branch in collaboration with Takamori Robotics. I am currently having fun building a bunch of these 3D printed crabs that can communicate with each other to make informed decisions. The larger crab on the right is the “leader” and has more powerful computing and computer vision.",
-    "link": "",
-    "linkLabel": "",
-    "category": "technical",
-    "mediaType": "image",
-    "mediaSrc": "gallery/project-1797307445611/project-1797307445611-media-1797307484485.jpg",
-    "posterSrc": "",
-    "tags": []
-  },
-  {
-    "id": "tactus-better",
-    "title": "Electromyography Guidance Band",
+    "id": "onedof-hapkit",
+    "title": "Longhorn Hapkit",
     "kicker": "hero lab",
     "date": "2025",
-    "description": "A wrist-worn guidance band for bidirectional human-robot interaction. Featuring a compact four-layer printed circuit board and 3D-printed enclosure that combine a four-channel, 16-bit EMG amplifier and analog-to-digital converter (ADC), a 9-DOF IMU, and six independently driven vibrotactile actuators, with electrode leads that can be placed on muscles throughout the arm.",
+    "description": "Single degree-of-freedom haptic education device manufactured for kinematics, impedance control, and robotics coursework at UT Austin.",
     "link": "",
     "linkLabel": "",
     "category": "technical",
     "mediaType": "image",
-    "mediaSrc": "images/gallery/img_2468/img_2468-media-1791594434766.jpg",
+    "mediaSrc": "gallery/img_2208/img_2208-media-1793313702620.jpg",
     "posterSrc": "",
     "tags": [
-      "Electromyography",
-      "Wearables",
-      "PCB Design",
-      "Haptics"
+      "Haptics",
+      "HERO Lab",
+      "Mechatronics"
     ]
-  },
-  {
-    "id": "emg-r2-board",
-    "title": "",
-    "kicker": "",
-    "date": "",
-    "description": "",
-    "link": "",
-    "linkLabel": "",
-    "category": "technical",
-    "mediaType": "image",
-    "mediaSrc": "images/gallery/img_2519/img_2519-media-1791594420891.jpg",
-    "posterSrc": "",
-    "tags": []
   },
   {
     "id": "robo-rumble",
@@ -272,24 +257,6 @@
       "Backpacking",
       "Wilderness",
       "Outdoors"
-    ]
-  },
-  {
-    "id": "onedof-hapkit",
-    "title": "Longhorn Hapkit",
-    "kicker": "hero lab",
-    "date": "2025",
-    "description": "Single degree-of-freedom haptic education device manufactured for kinematics, impedance control, and robotics coursework at UT Austin.",
-    "link": "",
-    "linkLabel": "",
-    "category": "technical",
-    "mediaType": "image",
-    "mediaSrc": "gallery/img_2208/img_2208-media-1793313702620.jpg",
-    "posterSrc": "",
-    "tags": [
-      "Haptics",
-      "HERO Lab",
-      "Mechatronics"
     ]
   },
   {
