@@ -5,8 +5,8 @@
     "kicker": "hero lab",
     "date": "2025",
     "description": "Autonomous operating room cleaning robotic arm developed at HERO Lab, Texas Robotics, designed for sterile environments and medical tool sanitation.",
-    "link": "",
-    "linkLabel": "",
+    "link": "https://github.com/connormmckelvey/surgical-cleaning-robot",
+    "linkLabel": "GitHub",
     "category": "technical",
     "mediaType": "image",
     "mediaSrc": "gallery/img_2575/img_2575-media-1793313698213.jpg",
@@ -24,8 +24,8 @@
     "kicker": "hero lab",
     "date": "2025",
     "description": "Open source 2-DOF educational haptic device demonstrating force feedback and virtual physics. Features Haplink, a custom, low latency communication protocol published on the Arduino Library.",
-    "link": "",
-    "linkLabel": "",
+    "link": "https://github.com/connormmckelvey/Haplink",
+    "linkLabel": "GitHub",
     "category": "technical",
     "mediaType": "image",
     "mediaSrc": "images/gallery/img_2149/img_2149-media-1791594495612.jpg",
@@ -36,25 +36,6 @@
       "Engineering Education",
       "Firmware",
       "C++"
-    ]
-  },
-  {
-    "id": "tactus-better",
-    "title": "Electromyography Guidance Band",
-    "kicker": "hero lab",
-    "date": "2025",
-    "description": "A wrist-worn guidance band for bidirectional human-robot interaction. Featuring a compact four-layer printed circuit board and 3D-printed enclosure that combine a four-channel, 16-bit EMG amplifier and analog-to-digital converter (ADC), a 9-DOF IMU, and six independently driven vibrotactile actuators, with electrode leads that can be placed on muscles throughout the arm.",
-    "link": "",
-    "linkLabel": "",
-    "category": "technical",
-    "mediaType": "image",
-    "mediaSrc": "images/gallery/img_2468/img_2468-media-1791594434766.jpg",
-    "posterSrc": "",
-    "tags": [
-      "Electromyography",
-      "Wearables",
-      "PCB Design",
-      "Haptics"
     ]
   },
   {
@@ -75,20 +56,6 @@
       "Procedural Graphics",
       "GitHub Actions"
     ]
-  },
-  {
-    "id": "emg-r2-board",
-    "title": "",
-    "kicker": "",
-    "date": "",
-    "description": "",
-    "link": "",
-    "linkLabel": "",
-    "category": "technical",
-    "mediaType": "image",
-    "mediaSrc": "images/gallery/img_2519/img_2519-media-1791594420891.jpg",
-    "posterSrc": "",
-    "tags": []
   },
   {
     "id": "joshua-tree",
@@ -159,6 +126,67 @@
       "Texas Robotics",
       "Formal"
     ]
+  },
+  {
+    "id": "316-fpga",
+    "title": "Stopwatch Implemented on FPGA",
+    "kicker": "ECE 316 Digital Logic Design",
+    "date": "2026",
+    "description": "Here is the final project of my Digital Logic Design class, a stopwatch and timer implemented in a Baseys FPGA board in verilog!",
+    "link": "",
+    "linkLabel": "",
+    "category": "technical",
+    "mediaType": "video",
+    "mediaSrc": "gallery/project-1797307772050/project-1797307772050-media-1797308006365.mov",
+    "posterSrc": "",
+    "tags": []
+  },
+  {
+    "id": "ieee-hiro-project",
+    "title": "Swarm Crab Robots",
+    "kicker": "IEEE x Takamori Robotics",
+    "date": "2026",
+    "description": "Founded a swarm robotics team at the IEEE student branch in collaboration with Takamori Robotics. I am currently having fun building a bunch of these 3D printed crabs that can communicate with each other to make informed decisions. The larger crab on the right is the “leader” and has more powerful computing and computer vision.",
+    "link": "",
+    "linkLabel": "",
+    "category": "technical",
+    "mediaType": "image",
+    "mediaSrc": "gallery/project-1797307445611/project-1797307445611-media-1797307484485.jpg",
+    "posterSrc": "",
+    "tags": []
+  },
+  {
+    "id": "tactus-better",
+    "title": "Electromyography Guidance Band",
+    "kicker": "hero lab",
+    "date": "2025",
+    "description": "A wrist-worn guidance band for bidirectional human-robot interaction. Featuring a compact four-layer printed circuit board and 3D-printed enclosure that combine a four-channel, 16-bit EMG amplifier and analog-to-digital converter (ADC), a 9-DOF IMU, and six independently driven vibrotactile actuators, with electrode leads that can be placed on muscles throughout the arm.",
+    "link": "",
+    "linkLabel": "",
+    "category": "technical",
+    "mediaType": "image",
+    "mediaSrc": "images/gallery/img_2468/img_2468-media-1791594434766.jpg",
+    "posterSrc": "",
+    "tags": [
+      "Electromyography",
+      "Wearables",
+      "PCB Design",
+      "Haptics"
+    ]
+  },
+  {
+    "id": "emg-r2-board",
+    "title": "",
+    "kicker": "",
+    "date": "",
+    "description": "",
+    "link": "",
+    "linkLabel": "",
+    "category": "technical",
+    "mediaType": "image",
+    "mediaSrc": "images/gallery/img_2519/img_2519-media-1791594420891.jpg",
+    "posterSrc": "",
+    "tags": []
   },
   {
     "id": "robo-rumble",
@@ -265,33 +293,5 @@
       "PCB Design",
       "Power Electronics"
     ]
-  },
-  {
-    "id": "ieee-hiro-project",
-    "title": "Swarm Crab Robots",
-    "kicker": "IEEE x Takamori Robotics",
-    "date": "2026",
-    "description": "Founded a swarm robotics team at the IEEE student branch in collaboration with Takamori Robotics. I am currently having fun building a bunch of these 3D printed crabs that can communicate with each other to make informed decisions. The larger crab on the right is the “leader” and has more powerful computing and computer vision.",
-    "link": "",
-    "linkLabel": "",
-    "category": "technical",
-    "mediaType": "image",
-    "mediaSrc": "gallery/project-1797307445611/project-1797307445611-media-1797307484485.jpg",
-    "posterSrc": "",
-    "tags": []
-  },
-  {
-    "id": "316-fpga",
-    "title": "Stopwatch Implemented on FPGA",
-    "kicker": "ECE 316 Digital Logic Design",
-    "date": "2026",
-    "description": "Here is the final project of my Digital Logic Design class, a stopwatch and timer implemented in a Baseys FPGA board in verilog!",
-    "link": "",
-    "linkLabel": "",
-    "category": "technical",
-    "mediaType": "video",
-    "mediaSrc": "gallery/project-1797307772050/project-1797307772050-media-1797308006365.mov",
-    "posterSrc": "",
-    "tags": []
   }
 ]
