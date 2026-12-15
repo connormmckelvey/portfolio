@@ -1,5 +1,19 @@
 [
   {
+    "id": "haplink",
+    "title": "Haplink Arduino Library",
+    "kicker": "Hero lab",
+    "date": "2026",
+    "description": "An open source communication protocol for low latency haptic devices published on the Arduino Library. It features a fixed packet structure that makes it easy to control firmware variables from a host device. The video demo is showing a Longhorn Hapkit being used a a steering wheel for a racing game. The user receives haptic feedback based off how hard they are turning, if they are driving off the road, or if the car runs into a fence.",
+    "link": "HTTPS://github.com/connormmckelvey/haplink",
+    "linkLabel": "GitHub",
+    "category": "technical",
+    "mediaType": "video",
+    "mediaSrc": "gallery/project-1797309403351/project-1797309403351-media-1797309524339.mov",
+    "posterSrc": "",
+    "tags": []
+  },
+  {
     "id": "cv-surface-detection",
     "title": "Computer Vision Surface Detection",
     "kicker": "Hero lab",
