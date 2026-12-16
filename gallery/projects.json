@@ -242,6 +242,20 @@
     ]
   },
   {
+    "id": "drawing-robot",
+    "title": "Image Drawing Robot",
+    "kicker": "UGS 303: Being Creative",
+    "date": "2025",
+    "description": "A 2-DOF robot arm I built, capable drawing SVG images for my research project on the Bias in Perceived Creativity of AI Artwork for Professor Dempster.",
+    "link": "https://github.com/connormmckelvey/Being-Creative-Research-Project",
+    "linkLabel": "GitHub",
+    "category": "technical",
+    "mediaType": "image",
+    "mediaSrc": "gallery/project-1797390855384/project-1797390855384-media-1797390940781.jpg",
+    "posterSrc": "",
+    "tags": []
+  },
+  {
     "id": "isle-royale",
     "title": "Isle Royale National Park",
     "kicker": "adventures",
